@@ -380,7 +380,7 @@
     {
       "name": "layout",
       "type": "registry:component",
-      "title": "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider",
+      "title": "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider, Split",
       "description": "Page bands with surfaces, base-8 spacing stacks, responsive grids and the exposed ruled grid.",
       "dependencies": [],
       "registryDependencies": [
@@ -706,6 +706,439 @@
           "path": "src/lib/format.js",
           "type": "registry:lib",
           "target": "src/lib/format.js"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed (on/off). Pressed state inverts to the surface's ink.",
+      "dependencies": [
+        "@radix-ui/react-toggle",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.jsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/toggle.jsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "A row of toggles where one (or several) can be on: filters, view modes.",
+      "dependencies": [
+        "@radix-ui/react-toggle-group"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.jsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/toggle-group.jsx"
+        }
+      ]
+    },
+    {
+      "name": "section-head",
+      "type": "registry:component",
+      "title": "SectionHead",
+      "description": "Numbered section header: index and label on the left, heading and lead on the right.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/reveal"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/section-head.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/section-head.jsx"
+        }
+      ]
+    },
+    {
+      "name": "hero",
+      "type": "registry:component",
+      "title": "Hero, HeroLegend",
+      "description": "Opening band with the page's only h1, lead, actions, an optional aside and proof line; HeroLegend explains the name with the assembling mark.",
+      "dependencies": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/mark",
+        "@lsl/glyph",
+        "@lsl/reveal"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/hero.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/hero.jsx"
+        }
+      ]
+    },
+    {
+      "name": "services",
+      "type": "registry:component",
+      "title": "ServicesGrid, NoteBand",
+      "description": "Services as a numbered, ruled grid with 'good for' lines and example links; NoteBand for one short statement on ink.",
+      "dependencies": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/reveal"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/services.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/services.jsx"
+        }
+      ]
+    },
+    {
+      "name": "process",
+      "type": "registry:component",
+      "title": "ProcessSteps, DoubleDiamond, PointsGrid",
+      "description": "How we work: the Double Diamond and four numbered steps; PointsGrid for short named points (values, the parts of a service).",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/reveal"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/process.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/process.jsx"
+        }
+      ]
+    },
+    {
+      "name": "work",
+      "type": "registry:component",
+      "title": "WorkGrid, CaseCard",
+      "description": "Selected work grouped into Studio and Lab with a Show filter; CaseCard for one case (the whole card is a link).",
+      "dependencies": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/glyph",
+        "@lsl/data-display",
+        "@lsl/reveal",
+        "@lsl/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/work.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/work.jsx"
+        }
+      ]
+    },
+    {
+      "name": "founders",
+      "type": "registry:component",
+      "title": "FounderGrid, FounderCard",
+      "description": "The founders: Loy monogram, focus, name, bio and personal link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/glyph",
+        "@lsl/reveal"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/founders.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/founders.jsx"
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "type": "registry:component",
+      "title": "ContactSection",
+      "description": "Contact band: heading, lead, what happens next and an email fallback beside the form.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/reveal"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/contact.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/contact.jsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:component",
+      "title": "ContactForm",
+      "description": "Contact form with validation, honeypot, error and success states. Backend-agnostic: pass onSubmit.",
+      "dependencies": [
+        "react-hook-form",
+        "@hookform/resolvers",
+        "zod"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/button",
+        "@lsl/input",
+        "@lsl/textarea",
+        "@lsl/field",
+        "@lsl/radio-tiles"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/contact-form.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/contact-form.jsx"
+        },
+        {
+          "path": "templates/base44/Inquiry.jsonc",
+          "type": "registry:file",
+          "target": "~/base44/entities/Inquiry.jsonc"
+        }
+      ]
+    },
+    {
+      "name": "case-study",
+      "type": "registry:component",
+      "title": "CaseHeader, FactTable, CaseBlock, RuledList, TagList, NextCase",
+      "description": "The parts of a case study page.",
+      "dependencies": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/glyph",
+        "@lsl/breadcrumbs",
+        "@lsl/reveal"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/case-study.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/case-study.jsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-band",
+      "type": "registry:component",
+      "title": "CtaBand",
+      "description": "Closing call to action on an ink band: heading, one line, one action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/cta-band.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/cta-band.jsx"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page",
+      "type": "registry:component",
+      "title": "NotFoundPage, MissingMarks",
+      "description": "Full 404 page body: the Loy and Studio marks drawn dashed, a plain explanation and a way home.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/sections/not-found-page.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/sections/not-found-page.jsx"
+        }
+      ]
+    },
+    {
+      "name": "diagram-kit",
+      "type": "registry:component",
+      "title": "DiagramKit",
+      "description": "SVG primitives for explanatory diagrams (case covers, before/after): frame, sheet, phone, arrow, label, check row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/brand/diagram-kit.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/brand/diagram-kit.jsx"
+        }
+      ]
+    },
+    {
+      "name": "media",
+      "type": "registry:component",
+      "title": "Figure, Image, DeviceFrame, VideoEmbed",
+      "description": "Images with required alt text and ratios, ruled figures with captions, device frames around real screenshots, click-to-load video.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/media/media.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/media/media.jsx"
+        }
+      ]
+    },
+    {
+      "name": "editorial",
+      "type": "registry:component",
+      "title": "Prose, PullQuote, Kbd, ArticleHeader, TableOfContents",
+      "description": "Long-form reading: styled prose for HTML or markdown, pull quotes, keyboard keys, article header, table of contents.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/section-nav"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/editorial/editorial.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/editorial/editorial.jsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Ruled questions and details that open in place. A plus turns into a cross: no chevron triangles.",
+      "dependencies": [
+        "@radix-ui/react-accordion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/data-display/accordion.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/data-display/accordion.jsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "Dated events on a ruled line with square markers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/data-display/timeline.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/data-display/timeline.jsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:component",
+      "title": "Stepper",
+      "description": "Where you are in a multi-step flow: done, now, next.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/status-icon"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/navigation/stepper.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/navigation/stepper.jsx"
+        }
+      ]
+    },
+    {
+      "name": "template-marketing-home",
+      "type": "registry:component",
+      "title": "MarketingHome (template)",
+      "description": "The studio home page: hero with the name as a diagram, what we do, how we work, work, about, contact. All copy from content.",
+      "dependencies": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/button",
+        "@lsl/layout",
+        "@lsl/section-head",
+        "@lsl/hero",
+        "@lsl/services",
+        "@lsl/process",
+        "@lsl/work",
+        "@lsl/founders",
+        "@lsl/contact",
+        "@lsl/section-nav"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/templates/marketing-home.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/templates/marketing-home.jsx"
+        }
+      ]
+    },
+    {
+      "name": "template-case-study",
+      "type": "registry:component",
+      "title": "CaseStudyPage (template)",
+      "description": "A full case study page from one case object, with Studio and Lab wording.",
+      "dependencies": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@lsl/foundation",
+        "@lsl/button",
+        "@lsl/glyph",
+        "@lsl/case-study",
+        "@lsl/cta-band",
+        "@lsl/work"
+      ],
+      "files": [
+        {
+          "path": "src/components/lsl/templates/case-study-page.jsx",
+          "type": "registry:component",
+          "target": "src/components/lsl/templates/case-study-page.jsx"
         }
       ]
     }

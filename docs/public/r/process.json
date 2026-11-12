@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "process",
+  "type": "registry:component",
+  "title": "ProcessSteps, DoubleDiamond, PointsGrid",
+  "description": "How we work: the Double Diamond and four numbered steps; PointsGrid for short named points (values, the parts of a service).",
+  "dependencies": [],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/reveal"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/process.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/process.jsx",
+      "content": "// @lsl/process 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { useState } from \"react\"\n\nimport { Reveal } from \"@/components/lsl/motion/reveal\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  The Double Diamond as four half-diamonds: diverge, converge, diverge, converge.\n  It is a method diagram, not a brand shape: it never stands for Loy, Studio or Lab.\n  `active` (0-3) fills one half. `labels` (4 strings) prints the phase names inside.\n*/\nconst HALVES = [\"0,60 120,0 120,120\", \"120,0 240,60 120,120\", \"240,60 360,0 360,120\", \"360,0 480,60 360,120\"]\n\nexport function DoubleDiamond({ active = null, labels = null, title, className }) {\n  return (\n    <svg viewBox=\"-4 -4 488 128\" className={className} role={title ? \"img\" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>\n      {HALVES.map((pts, i) => (\n        <polygon\n          key={pts}\n          points={pts}\n          fill={active === i ? \"rgb(var(--lsl-fg))\" : \"rgb(var(--lsl-raised))\"}\n          stroke=\"rgb(var(--lsl-fg))\"\n          strokeWidth={labels ? 2.5 : 6}\n          strokeLinejoin=\"miter\"\n          style={{ transition: \"fill 200ms ease\" }}\n        />\n      ))}\n      {labels &&\n        labels.map((label, i) => (\n          <text\n            key={label}\n            x={i * 120 + (i % 2 === 0 ? 76 : 44)}\n            y=\"65\"\n            textAnchor=\"middle\"\n            fontFamily=\"var(--lsl-font-body)\"\n            fontWeight=\"600\"\n            fontSize=\"10\"\n            letterSpacing=\"1\"\n            fill={active === i ? \"rgb(var(--lsl-raised))\" : \"rgb(var(--lsl-fg))\"}\n            style={{ transition: \"fill 200ms ease\" }}\n          >\n            {label.toUpperCase()}\n          </text>\n        ))}\n    </svg>\n  )\n}\n\n/*\n  Process: the Double Diamond (wide screens) above four numbered steps. Hovering a step\n  fills its half of the diamond.\n  steps: [{ phase, title, body }] (four, in Double Diamond order)\n  captions: labels under the diagram's two diamonds\n*/\nexport function ProcessSteps({ steps, captions = [\"The problem\", \"The solution\"], stepLevel = 3, className }) {\n  const [active, setActive] = useState(null)\n  const H = `h${stepLevel}`\n  return (\n    <div className={className}>\n      <Reveal className=\"mt-12 hidden border-2 border-line bg-raised p-6 md:mt-16 md:block lg:p-10\">\n        <DoubleDiamond active={active} labels={steps.map((s) => s.phase)} className=\"mx-auto w-full max-w-4xl\" />\n        <div className=\"label-caps mx-auto mt-4 grid max-w-4xl grid-cols-2 text-center text-fg-2\">\n          {captions.map((c) => (\n            <span key={c}>{c}</span>\n          ))}\n        </div>\n      </Reveal>\n      <ol className=\"grid-ruled mt-8 grid bg-raised sm:grid-cols-2 lg:grid-cols-4\" onMouseLeave={() => setActive(null)}>\n        {steps.map((s, i) => (\n          <li\n            key={s.phase}\n            onMouseEnter={() => setActive(i)}\n            className={cn(\"flex flex-col gap-3 p-6 transition-colors lg:p-8\", active === i ? \"bg-paper-alt\" : \"bg-raised\")}\n          >\n            <div className=\"flex items-center justify-between gap-4\">\n              <span className=\"label-caps text-fg-2\">\n                {String(i + 1).padStart(2, \"0\")} · {s.phase}\n              </span>\n              <DoubleDiamond active={i} className=\"h-4 w-16 shrink-0\" />\n            </div>\n            <H className=\"heading-3\">{s.title}</H>\n            <p className=\"text-fg-2\">{s.body}</p>\n          </li>\n        ))}\n      </ol>\n    </div>\n  )\n}\n\n/*\n  A short set of named points in a ruled grid: values, principles, the parts of a service.\n  layout \"side\":    heading on the left (4 of 12 columns), points on the right\n  layout \"stacked\": eyebrow heading above, points numbered\n  items: [{ name, body }]\n*/\nexport function PointsGrid({ heading, items, layout = \"stacked\", headingLevel = 3, cols, className }) {\n  const H = `h${headingLevel}`\n  if (layout === \"side\") {\n    return (\n      <Reveal className={cn(\"mt-16 grid gap-8 lg:grid-cols-12 lg:gap-10\", className)}>\n        <H className=\"heading-2 lg:col-span-4\">{heading}</H>\n        <ul className={cn(\"grid-ruled grid bg-raised lg:col-span-8\", cols === 2 ? \"sm:grid-cols-2\" : \"sm:grid-cols-3\")}>\n          {items.map((t) => (\n            <li key={t.name} className=\"p-6\">\n              <p className=\"font-display text-xl font-semibold\">{t.name}</p>\n              <p className=\"mt-2 text-fg-2\">{t.body}</p>\n            </li>\n          ))}\n        </ul>\n      </Reveal>\n    )\n  }\n  return (\n    <Reveal className={cn(\"mt-16\", className)}>\n      {heading && <H className=\"eyebrow mb-6\">{heading}</H>}\n      <ul className={cn(\"grid-ruled grid\", cols === 3 ? \"sm:grid-cols-3\" : \"sm:grid-cols-2 lg:grid-cols-4\")}>\n        {items.map((v, i) => (\n          <li key={v.name} className=\"bg-raised p-6\">\n            <span className=\"label-caps text-fg-2\">{String(i + 1).padStart(2, \"0\")}</span>\n            <p className=\"mt-3 font-display text-xl font-semibold leading-snug\">{v.name}</p>\n            <p className=\"mt-2 text-fg-2\">{v.body}</p>\n          </li>\n        ))}\n      </ul>\n    </Reveal>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "S1",
+      "M1",
+      "G2"
+    ]
+  }
+}

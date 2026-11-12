@@ -48,7 +48,7 @@ const STOCK_COLOR = /\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|de
 const ARBITRARY_COLOR = /\b(?:bg|text|border|ring|fill|stroke|from|to|outline|decoration)-\[(?:#|rgb|hsl)/
 const RADIUS = /\brounded(?:-(?:sm|md|lg|xl|2xl|3xl|full|[tblr]{1,2}(?:-(?:sm|md|lg|xl|2xl|3xl|full))?))?(?![\w-])/
 const SHADOW = /\b(?:drop-)?shadow(?:-(?:sm|md|lg|xl|2xl|inner))?(?![\w-])/
-const BAD_ICONS = /\b(CircleCheck(?:Big)?|CheckCircle2?|AlertTriangle|TriangleAlert|AlertCircle|CircleAlert|Info|XCircle|CircleX|Loader2|LoaderCircle|Loader|CircleDot|Circle|Triangle)\b/
+const BAD_ICONS = /\b(CircleCheck(?:Big)?|CheckCircle2?|AlertTriangle|TriangleAlert|AlertCircle|CircleAlert|Info|XCircle|CircleX|Loader2|LoaderCircle|Loader|CircleDot|Circle|Triangle|Play|PlayCircle|CirclePlay)\b/
 
 const files = scanRoots.flatMap((r) => (statSync(r, { throwIfNoEntry: false })?.isFile() ? [r] : walk(r)))
 const managed = []

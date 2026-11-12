@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contact-form",
+  "type": "registry:component",
+  "title": "ContactForm",
+  "description": "Contact form with validation, honeypot, error and success states. Backend-agnostic: pass onSubmit.",
+  "dependencies": [
+    "react-hook-form",
+    "@hookform/resolvers",
+    "zod"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/button",
+    "@lsl/input",
+    "@lsl/textarea",
+    "@lsl/field",
+    "@lsl/radio-tiles"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/contact-form.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/contact-form.jsx",
+      "content": "// @lsl/contact-form 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { useEffect, useRef, useState } from \"react\"\nimport { useForm, Controller } from \"react-hook-form\"\nimport { zodResolver } from \"@hookform/resolvers/zod\"\nimport { z } from \"zod\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { Field, FormAlert, FormSuccess, Honeypot } from \"@/components/lsl/forms/field\"\nimport { RadioTiles } from \"@/components/lsl/forms/radio-tiles\"\n\n/*\n  Contact form: name, email, organization (optional), reason (RadioTiles), message, a\n  honeypot, inline validation, an error state that keeps the text and offers email, and a\n  success state. Backend-agnostic: onSubmit(values) must return a promise.\n    Base44: onSubmit={(v) => base44.entities.Inquiry.create({ ...v, status: \"new\" })}\n  values: { name, email, organization, reason, message, source_page }\n  This form is the page's accent CTA (rule C1): keep other buttons on the page plain.\n*/\nexport function ContactForm({\n  reasons,\n  email,\n  onSubmit,\n  maxLength = 2000,\n  submitLabel = \"Send message\",\n  note = \"Fields marked * are required. We only use your details to reply to you.\",\n}) {\n  const [state, setState] = useState(\"idle\") // idle | sending | sent | error\n  const [sentTo, setSentTo] = useState({ name: \"\", email: \"\" })\n  const errorRef = useRef(null)\n  const values = reasons.map((r) => r.value)\n\n  const schema = z.object({\n    name: z.string().trim().min(2, \"Please write your name.\").max(100, \"Please keep your name under 100 characters.\"),\n    email: z.string().trim().min(1, \"Please add your email, so we can reply.\").email(\"That email address looks incomplete. Check for typos.\"),\n    organization: z.string().trim().max(120, \"Please keep this under 120 characters.\").optional(),\n    reason: z.enum(values, { errorMap: () => ({ message: \"Choose what your message is about.\" }) }),\n    message: z.string().trim().min(20, \"Tell us a little more, at least 20 characters.\").max(maxLength, `Please keep it under ${maxLength} characters.`),\n    website: z.string().optional(),\n  })\n\n  const { register, control, handleSubmit, watch, reset, formState: { errors } } = useForm({\n    resolver: zodResolver(schema),\n    mode: \"onTouched\",\n    defaultValues: { name: \"\", email: \"\", organization: \"\", reason: undefined, message: \"\", website: \"\" },\n  })\n  const messageLength = (watch(\"message\") || \"\").length\n\n  useEffect(() => {\n    if (state === \"error\") errorRef.current?.focus()\n  }, [state])\n\n  const submit = async (v) => {\n    const first = v.name.trim().split(\" \")[0]\n    if (v.website) {\n      // Bots fill the hidden field: pretend it worked and store nothing.\n      setSentTo({ name: first, email: v.email })\n      setState(\"sent\")\n      return\n    }\n    setState(\"sending\")\n    try {\n      await onSubmit({\n        name: v.name.trim(),\n        email: v.email.trim(),\n        organization: v.organization?.trim() || \"\",\n        reason: v.reason,\n        message: v.message.trim(),\n        source_page: typeof window !== \"undefined\" ? window.location.pathname : \"\",\n      })\n      setSentTo({ name: first, email: v.email.trim() })\n      setState(\"sent\")\n      reset()\n    } catch (err) {\n      console.error(\"Contact form failed\", err)\n      setState(\"error\")\n    }\n  }\n\n  if (state === \"sent\") {\n    return (\n      <FormSuccess title={`Thank you${sentTo.name ? `, ${sentTo.name}` : \"\"}. Your message is with us.`} action={<Button variant=\"outline\" onClick={() => setState(\"idle\")}>Send another message</Button>}>\n        We will reply to <span className=\"font-semibold text-fg\">{sentTo.email}</span> within a few working days.\n        {email && (\n          <>\n            {\" \"}If it is urgent, you can also write to <a className=\"link-u\" href={`mailto:${email}`}>{email}</a>.\n          </>\n        )}\n      </FormSuccess>\n    )\n  }\n\n  const sending = state === \"sending\"\n  return (\n    <form onSubmit={handleSubmit(submit)} noValidate aria-describedby=\"contact-form-note\" className=\"flex flex-col gap-7\">\n      {state === \"error\" && (\n        <FormAlert ref={errorRef} title=\"Your message was not sent.\">\n          Something went wrong on our side. Your text is still here, so you can try again\n          {email && (\n            <>\n              , or email us at <a className=\"link-u\" href={`mailto:${email}`}>{email}</a>\n            </>\n          )}\n          .\n        </FormAlert>\n      )}\n      <div className=\"grid gap-7 sm:grid-cols-2\">\n        <Field label=\"Name\" required error={errors.name?.message}>\n          <Input autoComplete=\"name\" {...register(\"name\")} />\n        </Field>\n        <Field label=\"Email\" required error={errors.email?.message}>\n          <Input type=\"email\" inputMode=\"email\" autoComplete=\"email\" {...register(\"email\")} />\n        </Field>\n      </div>\n      <Field label=\"Organization or business\" optional error={errors.organization?.message}>\n        <Input autoComplete=\"organization\" {...register(\"organization\")} />\n      </Field>\n      <Controller\n        name=\"reason\"\n        control={control}\n        render={({ field }) => (\n          <RadioTiles\n            legend=\"What is this about?\"\n            required\n            options={reasons}\n            value={field.value}\n            onValueChange={field.onChange}\n            onBlur={field.onBlur}\n            error={errors.reason?.message}\n          />\n        )}\n      />\n      <Field label=\"Message\" required maxLength={maxLength} count={messageLength} error={errors.message?.message}>\n        <Textarea rows={6} placeholder=\"What are you working on, and what is getting in the way?\" {...register(\"message\")} />\n      </Field>\n      <Honeypot {...register(\"website\")} />\n      <div className=\"flex flex-col gap-4 border-t-2 border-divider pt-6 sm:flex-row sm:items-center sm:justify-between\">\n        <p id=\"contact-form-note\" className=\"text-sm text-fg-2\">\n          {note}\n        </p>\n        <Button type=\"submit\" variant=\"accent\" size=\"lg\" disabled={sending} aria-busy={sending} className=\"shrink-0\">\n          {sending ? \"Sending...\" : submitLabel}\n        </Button>\n      </div>\n    </form>\n  )\n}\n"
+    },
+    {
+      "path": "templates/base44/Inquiry.jsonc",
+      "type": "registry:file",
+      "target": "~/base44/entities/Inquiry.jsonc",
+      "content": "// Contact form submissions from the public site.\n// Keep in sync with the live schema (see base44-workflow skill: schema-revert trap).\n{\n  \"name\": \"Inquiry\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": { \"type\": \"string\", \"description\": \"Sender's name\" },\n    \"email\": { \"type\": \"string\", \"format\": \"email\", \"description\": \"Reply-to email\" },\n    \"organization\": { \"type\": \"string\", \"description\": \"Organization or business (optional)\" },\n    \"reason\": {\n      \"type\": \"string\",\n      \"enum\": [\"New project\", \"Collaboration\", \"General question\"],\n      \"description\": \"What the message is about\"\n    },\n    \"message\": { \"type\": \"string\", \"description\": \"Message body\" },\n    \"source_page\": { \"type\": \"string\", \"description\": \"Path the form was sent from\" },\n    \"status\": { \"type\": \"string\", \"enum\": [\"new\", \"replied\", \"archived\"], \"default\": \"new\" }\n  },\n  \"required\": [\"name\", \"email\", \"reason\", \"message\"],\n  \"rls\": {\n    \"read\": { \"user_condition\": { \"role\": \"admin\" } },\n    \"update\": { \"user_condition\": { \"role\": \"admin\" } },\n    \"delete\": { \"user_condition\": { \"role\": \"admin\" } }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "forms",
+    "rules": [
+      "A5",
+      "C1",
+      "W1",
+      "W3"
+    ]
+  },
+  "docs": "Base44: create the Inquiry entity from the installed base44/entities/Inquiry.jsonc with create_entity_schema (reads and edits admin-only, create open), and keep the file in the repo (schema-revert trap).\nLazy-load the form (React.lazy) to keep zod and react-hook-form off the first paint."
+}

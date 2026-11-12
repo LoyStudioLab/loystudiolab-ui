@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diagram-kit",
+  "type": "registry:component",
+  "title": "DiagramKit",
+  "description": "SVG primitives for explanatory diagrams (case covers, before/after): frame, sheet, phone, arrow, label, check row.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@lsl/foundation"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/brand/diagram-kit.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/brand/diagram-kit.jsx",
+      "content": "// @lsl/diagram-kit 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\n/*\n  Primitives for explanatory diagrams in the system's own geometry (case covers,\n  before/after, how-it-works). Diagrams explain; they are not fake screenshots (W5).\n  Studio diagrams use solid ink fills (finished, shown work); Lab diagrams are outline\n  only, like the Lab triangle. Pass `open` to draw a part as an outline.\n  All parts take SVG coordinates inside a DiagramFrame (default viewBox 400 x 280).\n*/\nconst FG = \"rgb(var(--lsl-fg))\"\nconst FG2 = \"rgb(var(--lsl-fg-2))\"\nconst RAISED = \"rgb(var(--lsl-raised))\"\n\nexport function DiagramFrame({ label, viewBox = \"0 0 400 280\", children, className = \"\" }) {\n  return (\n    <svg viewBox={viewBox} className={`block h-auto w-full bg-paper-alt ${className}`} role=\"img\" aria-label={label}>\n      {children}\n    </svg>\n  )\n}\n\n// A sheet of paper with text lines.\nexport function DiagramSheet({ x = 0, y = 0, w = 78, h = 100, lines = 5 }) {\n  return (\n    <g transform={`translate(${x} ${y})`}>\n      <rect width={w} height={h} fill={RAISED} stroke={FG} strokeWidth=\"2\" />\n      {Array.from({ length: lines }, (_, l) => (\n        <rect key={l} x=\"12\" y={16 + l * 14} width={l % 2 ? w * 0.5 : w * 0.7} height=\"3\" fill={FG2} />\n      ))}\n    </g>\n  )\n}\n\n// A phone outline with an optional ink header bar and a title.\nexport function DiagramPhone({ x = 0, y = 0, w = 122, h = 224, title, open = false, children }) {\n  return (\n    <g transform={`translate(${x} ${y})`}>\n      <rect width={w} height={h} fill={RAISED} stroke={FG} strokeWidth=\"3\" strokeDasharray={open ? \"6 5\" : undefined} />\n      {title && (\n        <>\n          <rect width={w} height=\"30\" fill={open ? RAISED : FG} stroke={open ? FG : undefined} strokeWidth={open ? 2 : undefined} />\n          <text x=\"12\" y=\"20\" fontFamily=\"var(--lsl-font-display)\" fontSize=\"12\" fontWeight=\"600\" letterSpacing=\"1.5\" fill={open ? FG : RAISED}>\n            {title}\n          </text>\n        </>\n      )}\n      {children}\n    </g>\n  )\n}\n\n// A horizontal arrow from (x1, y) to (x2, y).\nexport function DiagramArrow({ x1, x2, y }) {\n  const dir = x2 > x1 ? 1 : -1\n  return (\n    <g>\n      <path d={`M${x1} ${y} H${x2}`} stroke={FG} strokeWidth=\"2.5\" />\n      <path d={`M${x2 - 8 * dir} ${y - 7} L${x2} ${y} L${x2 - 8 * dir} ${y + 7}`} fill=\"none\" stroke={FG} strokeWidth=\"2.5\" />\n    </g>\n  )\n}\n\n// An uppercase caption inside a diagram.\nexport function DiagramLabel({ x, y, children, anchor = \"start\" }) {\n  return (\n    <text x={x} y={y} textAnchor={anchor} fontFamily=\"var(--lsl-font-body)\" fontSize=\"11\" fontWeight=\"600\" letterSpacing=\"1\" fill={FG2}>\n      {String(children).toUpperCase()}\n    </text>\n  )\n}\n\n// A checklist row: a box (checked = solid) and a line.\nexport function DiagramCheckRow({ x = 0, y = 0, checked = false, open = false, width = 70 }) {\n  return (\n    <g transform={`translate(${x} ${y})`}>\n      <rect width=\"14\" height=\"14\" fill={checked && !open ? FG : RAISED} stroke={FG} strokeWidth=\"2\" />\n      <rect x=\"22\" y=\"5\" width={width} height=\"4\" fill={FG2} />\n    </g>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L2",
+    "status": "beta",
+    "category": "brand",
+    "rules": [
+      "S1",
+      "W5",
+      "A8"
+    ]
+  }
+}

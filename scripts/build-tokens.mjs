@@ -48,10 +48,11 @@ for (const [name, map] of Object.entries(T.surface)) {
     "--lsl-loy": rgb(c("loy")),
     "--lsl-signal-fg": rgb(c("signal-fg")),
     "--lsl-tint": rgb(c("hover")),
+    "--lsl-raised": rgb(c("raised")),
     // shadcn/ui variables, so stock-API primitives follow the surface too.
     "--background": hsl(c("bg")),
     "--foreground": hsl(c("fg")),
-    "--card": hsl(c("bg")),
+    "--card": hsl(c("raised")),
     "--card-foreground": hsl(c("fg")),
     "--popover": hsl(c("bg")),
     "--popover-foreground": hsl(c("fg")),
@@ -112,6 +113,7 @@ const preset = {
         loy: twColor("loy"),
         "signal-fg": twColor("signal-fg"),
         tint: twColor("tint"),
+        raised: twColor("raised"),
         // shadcn/ui names
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

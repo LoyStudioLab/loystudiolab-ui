@@ -122,7 +122,7 @@
   {
     "name": "layout",
     "type": "registry:component",
-    "title": "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider",
+    "title": "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider, Split",
     "version": "0.1.2"
   },
   {
@@ -225,6 +225,132 @@
     "name": "format",
     "type": "registry:lib",
     "title": "formatNOK, formatNumber, formatDate",
+    "version": "0.1.2"
+  },
+  {
+    "name": "toggle",
+    "type": "registry:ui",
+    "title": "Toggle",
+    "version": "0.1.2"
+  },
+  {
+    "name": "toggle-group",
+    "type": "registry:ui",
+    "title": "ToggleGroup",
+    "version": "0.1.2"
+  },
+  {
+    "name": "section-head",
+    "type": "registry:component",
+    "title": "SectionHead",
+    "version": "0.1.2"
+  },
+  {
+    "name": "hero",
+    "type": "registry:component",
+    "title": "Hero, HeroLegend",
+    "version": "0.1.2"
+  },
+  {
+    "name": "services",
+    "type": "registry:component",
+    "title": "ServicesGrid, NoteBand",
+    "version": "0.1.2"
+  },
+  {
+    "name": "process",
+    "type": "registry:component",
+    "title": "ProcessSteps, DoubleDiamond, PointsGrid",
+    "version": "0.1.2"
+  },
+  {
+    "name": "work",
+    "type": "registry:component",
+    "title": "WorkGrid, CaseCard",
+    "version": "0.1.2"
+  },
+  {
+    "name": "founders",
+    "type": "registry:component",
+    "title": "FounderGrid, FounderCard",
+    "version": "0.1.2"
+  },
+  {
+    "name": "contact",
+    "type": "registry:component",
+    "title": "ContactSection",
+    "version": "0.1.2"
+  },
+  {
+    "name": "contact-form",
+    "type": "registry:component",
+    "title": "ContactForm",
+    "version": "0.1.2"
+  },
+  {
+    "name": "case-study",
+    "type": "registry:component",
+    "title": "CaseHeader, FactTable, CaseBlock, RuledList, TagList, NextCase",
+    "version": "0.1.2"
+  },
+  {
+    "name": "cta-band",
+    "type": "registry:component",
+    "title": "CtaBand",
+    "version": "0.1.2"
+  },
+  {
+    "name": "not-found-page",
+    "type": "registry:component",
+    "title": "NotFoundPage, MissingMarks",
+    "version": "0.1.2"
+  },
+  {
+    "name": "diagram-kit",
+    "type": "registry:component",
+    "title": "DiagramKit",
+    "version": "0.1.2"
+  },
+  {
+    "name": "media",
+    "type": "registry:component",
+    "title": "Figure, Image, DeviceFrame, VideoEmbed",
+    "version": "0.1.2"
+  },
+  {
+    "name": "editorial",
+    "type": "registry:component",
+    "title": "Prose, PullQuote, Kbd, ArticleHeader, TableOfContents",
+    "version": "0.1.2"
+  },
+  {
+    "name": "accordion",
+    "type": "registry:component",
+    "title": "Accordion",
+    "version": "0.1.2"
+  },
+  {
+    "name": "timeline",
+    "type": "registry:component",
+    "title": "Timeline",
+    "version": "0.1.2"
+  },
+  {
+    "name": "stepper",
+    "type": "registry:component",
+    "title": "Stepper",
+    "version": "0.1.2"
+  },
+  {
+    "name": "template-marketing-home",
+    "type": "registry:component",
+    "title": "MarketingHome (template)",
+    "version": "0.1.2"
+  },
+  {
+    "name": "template-case-study",
+    "type": "registry:component",
+    "title": "CaseStudyPage (template)",
     "version": "0.1.2"
   }
 ]

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "type": "registry:component",
+  "title": "Stepper",
+  "description": "Where you are in a multi-step flow: done, now, next.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/status-icon"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/navigation/stepper.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/navigation/stepper.jsx",
+      "content": "// @lsl/stepper 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { StatusIcon } from \"@/components/lsl/feedback/status-icon\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Progress through a multi-step flow (onboarding, a long form). Shows where you are and\n  what is done; it is not navigation unless you pass onStepClick.\n  steps: string[]   current: index of the current step (0-based)\n*/\nexport function Stepper({ steps, current = 0, onStepClick, label = \"Progress\", className }) {\n  return (\n    <nav aria-label={label} className={className}>\n      <ol className=\"grid-ruled grid grid-cols-1 sm:grid-flow-col sm:auto-cols-fr\">\n        {steps.map((s, i) => {\n          const state = i < current ? \"done\" : i === current ? \"current\" : \"todo\"\n          const content = (\n            <>\n              <span className=\"label-caps flex items-center gap-2 text-fg-2\">\n                {state === \"done\" ? <StatusIcon status=\"success\" size={14} /> : <span className=\"tabular-nums\">{String(i + 1).padStart(2, \"0\")}</span>}\n                {state === \"done\" ? \"Done\" : state === \"current\" ? \"Now\" : \"Next\"}\n              </span>\n              <span className=\"mt-1 block font-semibold\">{s}</span>\n            </>\n          )\n          return (\n            <li key={s} aria-current={state === \"current\" ? \"step\" : undefined} className={cn(\"bg-raised\", state === \"current\" && \"bg-ink text-paper [&_.label-caps]:text-rule\")}>\n              {onStepClick && state === \"done\" ? (\n                <button type=\"button\" onClick={() => onStepClick(i)} className=\"block min-h-11 w-full p-4 text-left hover:bg-tint\">\n                  {content}\n                </button>\n              ) : (\n                <div className=\"p-4\">{content}</div>\n              )}\n            </li>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L2",
+    "status": "beta",
+    "category": "navigation",
+    "rules": [
+      "S2",
+      "S3",
+      "A3"
+    ]
+  }
+}

@@ -483,7 +483,7 @@
     },
     {
       "name": "layout",
-      "title": "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider",
+      "title": "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider, Split",
       "category": "layout",
       "layer": "L2",
       "status": "stable",
@@ -497,7 +497,8 @@
         "RuledGrid",
         "RuledCell",
         "TitleBlock",
-        "Divider"
+        "Divider",
+        "Split"
       ]
     },
     {
@@ -709,6 +710,265 @@
         "formatNOK",
         "formatNumber",
         "formatDate"
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "category": "actions",
+      "layer": "L1",
+      "status": "stable",
+      "purpose": "A button that stays pressed (on/off). Pressed state inverts to the surface's ink.",
+      "exports": [
+        "Toggle"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "ToggleGroup",
+      "category": "actions",
+      "layer": "L1",
+      "status": "stable",
+      "purpose": "A row of toggles where one (or several) can be on: filters, view modes.",
+      "exports": [
+        "ToggleGroup",
+        "ToggleGroupItem"
+      ]
+    },
+    {
+      "name": "section-head",
+      "title": "SectionHead",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "Numbered section header: index and label on the left, heading and lead on the right.",
+      "exports": [
+        "SectionHead"
+      ]
+    },
+    {
+      "name": "hero",
+      "title": "Hero, HeroLegend",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "Opening band with the page's only h1, lead, actions, an optional aside and proof line; HeroLegend explains the name with the assembling mark.",
+      "exports": [
+        "Hero",
+        "HeroLegend"
+      ]
+    },
+    {
+      "name": "services",
+      "title": "ServicesGrid, NoteBand",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "Services as a numbered, ruled grid with 'good for' lines and example links; NoteBand for one short statement on ink.",
+      "exports": [
+        "ServicesGrid",
+        "NoteBand"
+      ]
+    },
+    {
+      "name": "process",
+      "title": "ProcessSteps, DoubleDiamond, PointsGrid",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "How we work: the Double Diamond and four numbered steps; PointsGrid for short named points (values, the parts of a service).",
+      "exports": [
+        "ProcessSteps",
+        "DoubleDiamond",
+        "PointsGrid"
+      ]
+    },
+    {
+      "name": "work",
+      "title": "WorkGrid, CaseCard",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "Selected work grouped into Studio and Lab with a Show filter; CaseCard for one case (the whole card is a link).",
+      "exports": [
+        "WorkGrid",
+        "CaseCard"
+      ]
+    },
+    {
+      "name": "founders",
+      "title": "FounderGrid, FounderCard",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "The founders: Loy monogram, focus, name, bio and personal link.",
+      "exports": [
+        "FounderGrid",
+        "FounderCard"
+      ]
+    },
+    {
+      "name": "contact",
+      "title": "ContactSection",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "Contact band: heading, lead, what happens next and an email fallback beside the form.",
+      "exports": [
+        "ContactSection"
+      ]
+    },
+    {
+      "name": "contact-form",
+      "title": "ContactForm",
+      "category": "forms",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "Contact form with validation, honeypot, error and success states. Backend-agnostic: pass onSubmit.",
+      "exports": [
+        "ContactForm"
+      ]
+    },
+    {
+      "name": "case-study",
+      "title": "CaseHeader, FactTable, CaseBlock, RuledList, TagList, NextCase",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "The parts of a case study page.",
+      "exports": [
+        "CaseHeader",
+        "FactTable",
+        "CaseBlock",
+        "RuledList",
+        "TagList",
+        "NextCase"
+      ]
+    },
+    {
+      "name": "cta-band",
+      "title": "CtaBand",
+      "category": "sections",
+      "layer": "L3",
+      "status": "beta",
+      "purpose": "Closing call to action on an ink band: heading, one line, one action.",
+      "exports": [
+        "CtaBand"
+      ]
+    },
+    {
+      "name": "not-found-page",
+      "title": "NotFoundPage, MissingMarks",
+      "category": "templates",
+      "layer": "L4",
+      "status": "beta",
+      "purpose": "Full 404 page body: the Loy and Studio marks drawn dashed, a plain explanation and a way home.",
+      "exports": [
+        "NotFoundPage",
+        "MissingMarks"
+      ]
+    },
+    {
+      "name": "diagram-kit",
+      "title": "DiagramKit",
+      "category": "brand",
+      "layer": "L2",
+      "status": "beta",
+      "purpose": "SVG primitives for explanatory diagrams (case covers, before/after): frame, sheet, phone, arrow, label, check row.",
+      "exports": [
+        "DiagramFrame",
+        "DiagramSheet",
+        "DiagramPhone",
+        "DiagramArrow",
+        "DiagramLabel",
+        "DiagramCheckRow"
+      ]
+    },
+    {
+      "name": "media",
+      "title": "Figure, Image, DeviceFrame, VideoEmbed",
+      "category": "media",
+      "layer": "L2",
+      "status": "beta",
+      "purpose": "Images with required alt text and ratios, ruled figures with captions, device frames around real screenshots, click-to-load video.",
+      "exports": [
+        "Figure",
+        "Image",
+        "DeviceFrame",
+        "VideoEmbed"
+      ]
+    },
+    {
+      "name": "editorial",
+      "title": "Prose, PullQuote, Kbd, ArticleHeader, TableOfContents",
+      "category": "editorial",
+      "layer": "L2",
+      "status": "beta",
+      "purpose": "Long-form reading: styled prose for HTML or markdown, pull quotes, keyboard keys, article header, table of contents.",
+      "exports": [
+        "Prose",
+        "PullQuote",
+        "Kbd",
+        "ArticleHeader",
+        "TableOfContents"
+      ]
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "category": "data-display",
+      "layer": "L2",
+      "status": "beta",
+      "purpose": "Ruled questions and details that open in place. A plus turns into a cross: no chevron triangles.",
+      "exports": [
+        "Accordion",
+        "AccordionItem",
+        "AccordionTrigger",
+        "AccordionContent"
+      ]
+    },
+    {
+      "name": "timeline",
+      "title": "Timeline",
+      "category": "data-display",
+      "layer": "L2",
+      "status": "beta",
+      "purpose": "Dated events on a ruled line with square markers.",
+      "exports": [
+        "Timeline"
+      ]
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "category": "navigation",
+      "layer": "L2",
+      "status": "beta",
+      "purpose": "Where you are in a multi-step flow: done, now, next.",
+      "exports": [
+        "Stepper"
+      ]
+    },
+    {
+      "name": "template-marketing-home",
+      "title": "MarketingHome (template)",
+      "category": "templates",
+      "layer": "L4",
+      "status": "beta",
+      "purpose": "The studio home page: hero with the name as a diagram, what we do, how we work, work, about, contact. All copy from content.",
+      "exports": [
+        "MarketingHome"
+      ]
+    },
+    {
+      "name": "template-case-study",
+      "title": "CaseStudyPage (template)",
+      "category": "templates",
+      "layer": "L4",
+      "status": "beta",
+      "purpose": "A full case study page from one case object, with Studio and Lab wording.",
+      "exports": [
+        "CaseStudyPage"
       ]
     }
   ],

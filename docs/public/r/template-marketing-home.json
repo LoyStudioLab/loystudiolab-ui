@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "template-marketing-home",
+  "type": "registry:component",
+  "title": "MarketingHome (template)",
+  "description": "The studio home page: hero with the name as a diagram, what we do, how we work, work, about, contact. All copy from content.",
+  "dependencies": [
+    "react-router-dom",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/button",
+    "@lsl/layout",
+    "@lsl/section-head",
+    "@lsl/hero",
+    "@lsl/services",
+    "@lsl/process",
+    "@lsl/work",
+    "@lsl/founders",
+    "@lsl/contact",
+    "@lsl/section-nav"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/templates/marketing-home.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/templates/marketing-home.jsx",
+      "content": "// @lsl/template-marketing-home 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { useState } from \"react\"\nimport { Link } from \"react-router-dom\"\nimport { ArrowRight } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Section } from \"@/components/lsl/layout/layout\"\nimport { SectionHead } from \"@/components/lsl/sections/section-head\"\nimport { Hero, HeroLegend } from \"@/components/lsl/sections/hero\"\nimport { ServicesGrid, NoteBand } from \"@/components/lsl/sections/services\"\nimport { ProcessSteps, PointsGrid } from \"@/components/lsl/sections/process\"\nimport { WorkGrid, CaseCard } from \"@/components/lsl/sections/work\"\nimport { FounderGrid } from \"@/components/lsl/sections/founders\"\nimport { ContactSection } from \"@/components/lsl/sections/contact\"\nimport { useGoToSection } from \"@/hooks/use-section-nav\"\n\n/*\n  The studio home page: Hero (with the name read as a diagram), 01 What we do,\n  02 How we work, 03 Work, 04 About, 05 Contact. All copy comes from `content`\n  (keep it in src/data/content.js). The page's one accent CTA is the contact form's\n  submit button, so the hero buttons stay plain (rule C1).\n\n  content = {\n    hero:     { eyebrow, title, lead, primary: { label, id }, secondary: { label, id }, proof?: { label, text, href } },\n    services: { title, lead, items, note?: { label, text } },\n    process:  { title, lead, steps, captions?, triad?: { title, items } },\n    work:     { title, lead, cases: [{ slug, layer, title, summary, kind, year, client, role, status }] },\n    about:    { title, lead, founders, valuesTitle?, values? },\n    contact:  { title, lead, next, email },\n  }\n  cover(slug): returns the cover for a case card. caseHref(slug): its URL.\n  form: the contact form element (lazy-load it if you like).\n*/\nexport function MarketingHome({ content, cover, caseHref = (slug) => `/work/${slug}`, form }) {\n  const { hero, services, process, work, about, contact } = content\n  const [filter, setFilter] = useState(\"all\")\n  const go = useGoToSection()\n\n  const legend = [\n    { layer: \"loy\", href: \"/#about\", onSelect: (e) => go(\"about\", e) },\n    { layer: \"studio\", href: \"/#work\", onSelect: (e) => { setFilter(\"studio\"); go(\"work\", e) } },\n    { layer: \"lab\", href: \"/#work\", onSelect: (e) => { setFilter(\"lab\"); go(\"work\", e) } },\n  ]\n\n  return (\n    <>\n      <Hero\n        eyebrow={hero.eyebrow}\n        title={hero.title}\n        lead={hero.lead}\n        actions={\n          <>\n            <Button asChild size=\"lg\">\n              <Link to={`/#${hero.primary.id}`} onClick={(e) => go(hero.primary.id, e)}>\n                {hero.primary.label}\n                <ArrowRight aria-hidden=\"true\" />\n              </Link>\n            </Button>\n            <Button asChild size=\"lg\" variant=\"outline\">\n              <Link to={`/#${hero.secondary.id}`} onClick={(e) => go(hero.secondary.id, e)}>\n                {hero.secondary.label}\n              </Link>\n            </Button>\n          </>\n        }\n        aside={<HeroLegend items={legend} />}\n        proof={hero.proof}\n      />\n\n      <Section id=\"what-we-do\" aria-labelledby=\"what-we-do-title\" bordered={false}>\n        <SectionHead index=\"01\" label=\"What we do\" id=\"what-we-do-title\" title={services.title} lead={services.lead} />\n        <ServicesGrid items={services.items} />\n        {services.note && <NoteBand label={services.note.label}>{services.note.text}</NoteBand>}\n      </Section>\n\n      <Section id=\"how-we-work\" surface=\"alt\" aria-labelledby=\"how-we-work-title\">\n        <SectionHead index=\"02\" label=\"How we work\" id=\"how-we-work-title\" title={process.title} lead={process.lead} />\n        <ProcessSteps steps={process.steps} captions={process.captions} />\n        {process.triad && <PointsGrid layout=\"side\" heading={process.triad.title} items={process.triad.items} />}\n      </Section>\n\n      <Section id=\"work\" aria-labelledby=\"work-title\">\n        <SectionHead index=\"03\" label=\"Work\" id=\"work-title\" title={work.title} lead={work.lead} />\n        <WorkGrid\n          cases={work.cases}\n          filter={filter}\n          onFilterChange={setFilter}\n          renderCard={(c) => (\n            <CaseCard\n              href={caseHref(c.slug)}\n              title={c.title}\n              summary={c.summary}\n              layer={c.layer}\n              kind={c.kind}\n              year={c.year}\n              cover={cover?.(c.slug)}\n              headingLevel=\"h4\"\n              meta={[\n                { term: c.layer === \"studio\" ? \"Client\" : \"Who\", detail: c.layer === \"studio\" ? c.client : c.role },\n                { term: \"Status\", detail: c.status },\n              ]}\n            />\n          )}\n        />\n      </Section>\n\n      <Section id=\"about\" aria-labelledby=\"about-title\">\n        <SectionHead index=\"04\" label=\"About\" id=\"about-title\" title={about.title} lead={about.lead} />\n        <FounderGrid founders={about.founders} />\n        {about.values && <PointsGrid heading={about.valuesTitle ?? \"What we hold ourselves to\"} items={about.values} />}\n      </Section>\n\n      <ContactSection index=\"05\" title={contact.title} lead={contact.lead} next={contact.next} email={contact.email} className=\"border-t-2 border-ink\">\n        {form}\n      </ContactSection>\n    </>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L4",
+    "status": "beta",
+    "category": "templates",
+    "rules": [
+      "C1",
+      "T2",
+      "A6",
+      "W6"
+    ]
+  }
+}

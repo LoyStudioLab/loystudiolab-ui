@@ -91,6 +91,8 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 ### actions
 - @lsl/button (Button): Trigger an action, or style a link as a button with asChild.
 - @lsl/icon-button (IconButton, ButtonGroup): An icon-only button with a required accessible label, and a row of buttons.
+- @lsl/toggle (Toggle): A button that stays pressed (on/off). Pressed state inverts to the surface's ink.
+- @lsl/toggle-group (ToggleGroup, ToggleGroupItem): A row of toggles where one (or several) can be on: filters, view modes.
 
 ### forms
 - @lsl/input (Input): Single-line text entry. Always inside a Field.
@@ -102,11 +104,14 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 - @lsl/switch (Switch): Turn a setting on or off, applied immediately.
 - @lsl/field (Field, FieldError, FormAlert, FormSuccess, Honeypot): Wires label, hint, error and character count to a control, plus form-level error, success and anti-bot pieces.
 - @lsl/radio-tiles (RadioTiles): Two to four options drawn as ruled tiles with a hint each. The selected tile inverts to ink.
+- @lsl/contact-form (ContactForm): Contact form with validation, honeypot, error and success states. Backend-agnostic: pass onSubmit.
 
 ### data-display
 - @lsl/badge (Badge): A short uppercase tag: category, count, state.
 - @lsl/card (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter): A flat 2px-ruled container for one item: a case, a person, a setting group.
 - @lsl/data-display (TopRuleCard, MetaList, StatusBadge, Avatar): Small display patterns: parallel items with a top rule, term/detail lists, workflow status, square avatars.
+- @lsl/accordion (Accordion, AccordionItem, AccordionTrigger, AccordionContent): Ruled questions and details that open in place. A plus turns into a cross: no chevron triangles.
+- @lsl/timeline (Timeline): Dated events on a ruled line with square markers.
 
 ### overlays
 - @lsl/sheet (Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose): A panel that slides in from an edge: mobile menu, filters, details.
@@ -114,7 +119,7 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 
 ### layout
 - @lsl/separator (Separator): A 2px rule between regions.
-- @lsl/layout (Container, Section, Stack, Cluster, Grid, RuledGrid, RuledCell, TitleBlock, Divider): Page bands with surfaces, base-8 spacing stacks, responsive grids and the exposed ruled grid.
+- @lsl/layout (Container, Section, Stack, Cluster, Grid, RuledGrid, RuledCell, TitleBlock, Divider, Split): Page bands with surfaces, base-8 spacing stacks, responsive grids and the exposed ruled grid.
 
 ### feedback
 - @lsl/sonner (Toaster): Short, transient confirmation messages (toast). Mount <Toaster /> once.
@@ -125,6 +130,7 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 ### brand
 - @lsl/mark (Mark, AssemblingMark, Logo, MARK_GEOMETRY): The LoyStudioLab mark and wordmark lockups. INTERIM geometry until the final logo is delivered.
 - @lsl/glyph (Glyph, LayerTag, LayerLegend, FounderMonogram, LAYERS): The three layer marks (Loy circle, Studio square, Lab hollow triangle) and the tags, legend and founder monogram built from them.
+- @lsl/diagram-kit (DiagramFrame, DiagramSheet, DiagramPhone, DiagramArrow, DiagramLabel, DiagramCheckRow): SVG primitives for explanatory diagrams (case covers, before/after): frame, sheet, phone, arrow, label, check row.
 
 ### typography
 - @lsl/typography (Heading, Display, Eyebrow, Lead, Text, TextLink): The type scale as components. Heading level (semantics) and size (looks) are separate.
@@ -134,6 +140,7 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 - @lsl/site-footer (SiteFooter): Footer on paper-alt with logo, tagline, email, site links and the marks legend. Needs react-router (inside <BrowserRouter>).
 - @lsl/site-shell (SiteShell, SkipLink): Page frame with landmarks: skip link, header, <main id="main">, footer.
 - @lsl/breadcrumbs (Breadcrumbs, NavLink): Where-am-I trail for nested pages, and a standalone nav link with the butter active underline. Needs react-router.
+- @lsl/stepper (Stepper): Where you are in a multi-step flow: done, now, next.
 
 ### motion
 - @lsl/reveal (Reveal, Rise): The two motion primitives: a fail-safe scroll reveal and a one-time hero entrance. CSS only.
@@ -144,3 +151,25 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 - @lsl/use-reduced-motion (useReducedMotion): True when the user asked for reduced motion; updates live.
 - @lsl/field-context (FieldContext, useFieldContext): Lets Field pass its id and aria wiring to controls nested deeper than its direct child (SelectTrigger).
 - @lsl/format (formatNOK, formatNumber, formatDate): Money, number and date formatting: English copy, Norwegian conventions (2 500 kr, 1 234,5, 11.11.2026).
+
+### sections
+- @lsl/section-head (SectionHead): Numbered section header: index and label on the left, heading and lead on the right.
+- @lsl/hero (Hero, HeroLegend): Opening band with the page's only h1, lead, actions, an optional aside and proof line; HeroLegend explains the name with the assembling mark.
+- @lsl/services (ServicesGrid, NoteBand): Services as a numbered, ruled grid with 'good for' lines and example links; NoteBand for one short statement on ink.
+- @lsl/process (ProcessSteps, DoubleDiamond, PointsGrid): How we work: the Double Diamond and four numbered steps; PointsGrid for short named points (values, the parts of a service).
+- @lsl/work (WorkGrid, CaseCard): Selected work grouped into Studio and Lab with a Show filter; CaseCard for one case (the whole card is a link).
+- @lsl/founders (FounderGrid, FounderCard): The founders: Loy monogram, focus, name, bio and personal link.
+- @lsl/contact (ContactSection): Contact band: heading, lead, what happens next and an email fallback beside the form.
+- @lsl/case-study (CaseHeader, FactTable, CaseBlock, RuledList, TagList, NextCase): The parts of a case study page.
+- @lsl/cta-band (CtaBand): Closing call to action on an ink band: heading, one line, one action.
+
+### templates
+- @lsl/not-found-page (NotFoundPage, MissingMarks): Full 404 page body: the Loy and Studio marks drawn dashed, a plain explanation and a way home.
+- @lsl/template-marketing-home (MarketingHome): The studio home page: hero with the name as a diagram, what we do, how we work, work, about, contact. All copy from content.
+- @lsl/template-case-study (CaseStudyPage): A full case study page from one case object, with Studio and Lab wording.
+
+### media
+- @lsl/media (Figure, Image, DeviceFrame, VideoEmbed): Images with required alt text and ratios, ruled figures with captions, device frames around real screenshots, click-to-load video.
+
+### editorial
+- @lsl/editorial (Prose, PullQuote, Kbd, ArticleHeader, TableOfContents): Long-form reading: styled prose for HTML or markdown, pull quotes, keyboard keys, article header, table of contents.

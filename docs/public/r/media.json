@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media",
+  "type": "registry:component",
+  "title": "Figure, Image, DeviceFrame, VideoEmbed",
+  "description": "Images with required alt text and ratios, ruled figures with captions, device frames around real screenshots, click-to-load video.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@lsl/foundation"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/media/media.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/media/media.jsx",
+      "content": "// @lsl/media 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst RATIO = { \"16/9\": \"aspect-video\", \"4/3\": \"aspect-[4/3]\", \"3/2\": \"aspect-[3/2]\", \"1/1\": \"aspect-square\", \"9/16\": \"aspect-[9/16]\" }\n\n/*\n  Figure: a ruled frame for an image, diagram or video, with an optional caption.\n  Real screenshots and photos only (W5); diagrams belong in DiagramFrame.\n*/\nexport function Figure({ caption, children, className }) {\n  return (\n    <figure className={cn(\"flex flex-col gap-3\", className)}>\n      <div className=\"overflow-hidden border-2 border-line bg-paper-alt\">{children}</div>\n      {caption && <figcaption className=\"text-sm text-fg-2\">{caption}</figcaption>}\n    </figure>\n  )\n}\n\n/*\n  Image with a required alt text (A8) and an optional fixed ratio. Lazy by default.\n  alt=\"\" only when the image is purely decorative.\n*/\nexport function Image({ src, alt, ratio, fit = \"cover\", caption, priority = false, className, ...props }) {\n  if (import.meta.env?.DEV && alt == null) console.warn(\"[LSL-A8] Image needs alt text (alt=\\\"\\\" only if decorative).\")\n  const img = (\n    <img\n      src={src}\n      alt={alt}\n      loading={priority ? \"eager\" : \"lazy\"}\n      decoding=\"async\"\n      className={cn(\"block w-full\", ratio && RATIO[ratio], ratio && (fit === \"contain\" ? \"object-contain\" : \"object-cover\"), !caption && className)}\n      {...props}\n    />\n  )\n  return caption ? <Figure caption={caption} className={className}>{img}</Figure> : img\n}\n\n/*\n  A device drawn around a real screenshot: \"phone\" (narrow, thick ruled frame) or\n  \"browser\" (top bar with three square dots, never round ones: S2).\n*/\nexport function DeviceFrame({ kind = \"browser\", label, children, className }) {\n  if (kind === \"phone\") {\n    return (\n      <div className={cn(\"mx-auto w-full max-w-[18rem] border-[6px] border-ink bg-ink\", className)} aria-label={label} role={label ? \"img\" : undefined}>\n        <div className=\"h-5 bg-ink\" aria-hidden=\"true\" />\n        <div className=\"overflow-hidden bg-paper\">{children}</div>\n        <div className=\"h-6 bg-ink\" aria-hidden=\"true\" />\n      </div>\n    )\n  }\n  return (\n    <div className={cn(\"border-2 border-ink bg-paper\", className)} aria-label={label} role={label ? \"img\" : undefined}>\n      <div className=\"flex h-8 items-center gap-1.5 border-b-2 border-ink bg-paper-alt px-3\" aria-hidden=\"true\">\n        {[0, 1, 2].map((i) => (\n          <span key={i} className=\"size-2.5 border-2 border-ink\" />\n        ))}\n      </div>\n      <div className=\"overflow-hidden\">{children}</div>\n    </div>\n  )\n}\n\n/*\n  Video that loads nothing until asked (privacy and speed): a poster button first, then\n  the player. YouTube uses the no-cookie domain. src: a video file URL instead of youtubeId.\n  No triangular play icon: the triangle means Lab (S2), so the button says what it does.\n*/\nexport function VideoEmbed({ youtubeId, src, title, poster, ratio = \"16/9\", className }) {\n  const [on, setOn] = useState(false)\n  return (\n    <div className={cn(\"relative w-full overflow-hidden border-2 border-line bg-ink\", RATIO[ratio], className)}>\n      {on ? (\n        youtubeId ? (\n          <iframe\n            className=\"absolute inset-0 size-full\"\n            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}\n            title={title}\n            allow=\"autoplay; encrypted-media; picture-in-picture\"\n            allowFullScreen\n          />\n        ) : (\n          <video className=\"absolute inset-0 size-full object-cover\" src={src} controls autoPlay playsInline title={title} />\n        )\n      ) : (\n        <button type=\"button\" onClick={() => setOn(true)} className=\"group absolute inset-0 grid size-full place-items-center\">\n          {poster && <img src={poster} alt=\"\" className=\"absolute inset-0 size-full object-cover opacity-80\" />}\n          <span className=\"relative inline-flex items-center gap-2 border-2 border-paper bg-ink px-5 py-3 font-body text-sm font-semibold uppercase tracking-[0.06em] text-paper transition-colors group-hover:bg-paper group-hover:text-ink\">\n            Play video: {title}\n          </span>\n        </button>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L2",
+    "status": "beta",
+    "category": "media",
+    "rules": [
+      "A8",
+      "W5",
+      "S2",
+      "G1"
+    ]
+  }
+}

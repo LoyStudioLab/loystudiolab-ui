@@ -8,3 +8,4 @@ fixtures/base44-app/dist
 fixtures/.work
 fixtures/.cache
 fixtures/.agent-test
+tests/migration/__alt__

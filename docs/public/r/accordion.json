@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:component",
+  "title": "Accordion",
+  "description": "Ruled questions and details that open in place. A plus turns into a cross: no chevron triangles.",
+  "dependencies": [
+    "@radix-ui/react-accordion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/data-display/accordion.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/data-display/accordion.jsx",
+      "content": "// @lsl/accordion 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport * as React from \"react\"\nimport * as AccordionPrimitive from \"@radix-ui/react-accordion\"\nimport { Plus } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Ruled accordion for questions and details. A plus that turns into a cross, not a chevron\n  triangle. Content stays in the DOM order, so it reads well without JavaScript styling.\n*/\nconst Accordion = AccordionPrimitive.Root\n\nconst AccordionItem = React.forwardRef(({ className, ...props }, ref) => (\n  <AccordionPrimitive.Item ref={ref} className={cn(\"border-b-2 border-line first:border-t-2\", className)} {...props} />\n))\nAccordionItem.displayName = \"AccordionItem\"\n\nconst AccordionTrigger = React.forwardRef(({ className, children, level = 3, ...props }, ref) => (\n  <AccordionPrimitive.Header asChild>\n    {React.createElement(\n      `h${level}`,\n      { className: \"flex\" },\n      <AccordionPrimitive.Trigger\n        ref={ref}\n        className={cn(\n          \"group flex min-h-11 flex-1 items-center justify-between gap-4 py-5 text-left font-display text-lg font-semibold text-fg transition-colors hover:text-fg-2\",\n          className\n        )}\n        {...props}\n      >\n        {children}\n        <Plus aria-hidden=\"true\" className=\"size-5 shrink-0 transition-transform duration-base group-data-[state=open]:rotate-45\" />\n      </AccordionPrimitive.Trigger>\n    )}\n  </AccordionPrimitive.Header>\n))\nAccordionTrigger.displayName = \"AccordionTrigger\"\n\nconst AccordionContent = React.forwardRef(({ className, children, ...props }, ref) => (\n  <AccordionPrimitive.Content\n    ref={ref}\n    className=\"overflow-hidden text-fg-2 data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down\"\n    {...props}\n  >\n    <div className={cn(\"max-w-prose pb-6\", className)}>{children}</div>\n  </AccordionPrimitive.Content>\n))\nAccordionContent.displayName = \"AccordionContent\"\n\nexport { Accordion, AccordionItem, AccordionTrigger, AccordionContent }\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L2",
+    "status": "beta",
+    "category": "data-display",
+    "rules": [
+      "S2",
+      "A3"
+    ]
+  }
+}

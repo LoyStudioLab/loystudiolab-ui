@@ -91,6 +91,8 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 ### actions
 - @lsl/button (Button): Trigger an action, or style a link as a button with asChild.
 - @lsl/icon-button (IconButton, ButtonGroup): An icon-only button with a required accessible label, and a row of buttons.
+- @lsl/toggle (Toggle): A button that stays pressed (on/off). Pressed state inverts to the surface's ink.
+- @lsl/toggle-group (ToggleGroup, ToggleGroupItem): A row of toggles where one (or several) can be on: filters, view modes.
 
 ### forms
 - @lsl/input (Input): Single-line text entry. Always inside a Field.
@@ -102,11 +104,14 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 - @lsl/switch (Switch): Turn a setting on or off, applied immediately.
 - @lsl/field (Field, FieldError, FormAlert, FormSuccess, Honeypot): Wires label, hint, error and character count to a control, plus form-level error, success and anti-bot pieces.
 - @lsl/radio-tiles (RadioTiles): Two to four options drawn as ruled tiles with a hint each. The selected tile inverts to ink.
+- @lsl/contact-form (ContactForm): Contact form with validation, honeypot, error and success states. Backend-agnostic: pass onSubmit.
 
 ### data-display
 - @lsl/badge (Badge): A short uppercase tag: category, count, state.
 - @lsl/card (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter): A flat 2px-ruled container for one item: a case, a person, a setting group.
 - @lsl/data-display (TopRuleCard, MetaList, StatusBadge, Avatar): Small display patterns: parallel items with a top rule, term/detail lists, workflow status, square avatars.
+- @lsl/accordion (Accordion, AccordionItem, AccordionTrigger, AccordionContent): Ruled questions and details that open in place. A plus turns into a cross: no chevron triangles.
+- @lsl/timeline (Timeline): Dated events on a ruled line with square markers.
 
 ### overlays
 - @lsl/sheet (Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose): A panel that slides in from an edge: mobile menu, filters, details.
@@ -114,7 +119,7 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 
 ### layout
 - @lsl/separator (Separator): A 2px rule between regions.
-- @lsl/layout (Container, Section, Stack, Cluster, Grid, RuledGrid, RuledCell, TitleBlock, Divider): Page bands with surfaces, base-8 spacing stacks, responsive grids and the exposed ruled grid.
+- @lsl/layout (Container, Section, Stack, Cluster, Grid, RuledGrid, RuledCell, TitleBlock, Divider, Split): Page bands with surfaces, base-8 spacing stacks, responsive grids and the exposed ruled grid.
 
 ### feedback
 - @lsl/sonner (Toaster): Short, transient confirmation messages (toast). Mount <Toaster /> once.
@@ -125,6 +130,7 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 ### brand
 - @lsl/mark (Mark, AssemblingMark, Logo, MARK_GEOMETRY): The LoyStudioLab mark and wordmark lockups. INTERIM geometry until the final logo is delivered.
 - @lsl/glyph (Glyph, LayerTag, LayerLegend, FounderMonogram, LAYERS): The three layer marks (Loy circle, Studio square, Lab hollow triangle) and the tags, legend and founder monogram built from them.
+- @lsl/diagram-kit (DiagramFrame, DiagramSheet, DiagramPhone, DiagramArrow, DiagramLabel, DiagramCheckRow): SVG primitives for explanatory diagrams (case covers, before/after): frame, sheet, phone, arrow, label, check row.
 
 ### typography
 - @lsl/typography (Heading, Display, Eyebrow, Lead, Text, TextLink): The type scale as components. Heading level (semantics) and size (looks) are separate.
@@ -134,6 +140,7 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 - @lsl/site-footer (SiteFooter): Footer on paper-alt with logo, tagline, email, site links and the marks legend. Needs react-router (inside <BrowserRouter>).
 - @lsl/site-shell (SiteShell, SkipLink): Page frame with landmarks: skip link, header, <main id="main">, footer.
 - @lsl/breadcrumbs (Breadcrumbs, NavLink): Where-am-I trail for nested pages, and a standalone nav link with the butter active underline. Needs react-router.
+- @lsl/stepper (Stepper): Where you are in a multi-step flow: done, now, next.
 
 ### motion
 - @lsl/reveal (Reveal, Rise): The two motion primitives: a fail-safe scroll reveal and a one-time hero entrance. CSS only.
@@ -144,6 +151,28 @@ Before building UI: read the intents and rules, pick a template, then sections, 
 - @lsl/use-reduced-motion (useReducedMotion): True when the user asked for reduced motion; updates live.
 - @lsl/field-context (FieldContext, useFieldContext): Lets Field pass its id and aria wiring to controls nested deeper than its direct child (SelectTrigger).
 - @lsl/format (formatNOK, formatNumber, formatDate): Money, number and date formatting: English copy, Norwegian conventions (2 500 kr, 1 234,5, 11.11.2026).
+
+### sections
+- @lsl/section-head (SectionHead): Numbered section header: index and label on the left, heading and lead on the right.
+- @lsl/hero (Hero, HeroLegend): Opening band with the page's only h1, lead, actions, an optional aside and proof line; HeroLegend explains the name with the assembling mark.
+- @lsl/services (ServicesGrid, NoteBand): Services as a numbered, ruled grid with 'good for' lines and example links; NoteBand for one short statement on ink.
+- @lsl/process (ProcessSteps, DoubleDiamond, PointsGrid): How we work: the Double Diamond and four numbered steps; PointsGrid for short named points (values, the parts of a service).
+- @lsl/work (WorkGrid, CaseCard): Selected work grouped into Studio and Lab with a Show filter; CaseCard for one case (the whole card is a link).
+- @lsl/founders (FounderGrid, FounderCard): The founders: Loy monogram, focus, name, bio and personal link.
+- @lsl/contact (ContactSection): Contact band: heading, lead, what happens next and an email fallback beside the form.
+- @lsl/case-study (CaseHeader, FactTable, CaseBlock, RuledList, TagList, NextCase): The parts of a case study page.
+- @lsl/cta-band (CtaBand): Closing call to action on an ink band: heading, one line, one action.
+
+### templates
+- @lsl/not-found-page (NotFoundPage, MissingMarks): Full 404 page body: the Loy and Studio marks drawn dashed, a plain explanation and a way home.
+- @lsl/template-marketing-home (MarketingHome): The studio home page: hero with the name as a diagram, what we do, how we work, work, about, contact. All copy from content.
+- @lsl/template-case-study (CaseStudyPage): A full case study page from one case object, with Studio and Lab wording.
+
+### media
+- @lsl/media (Figure, Image, DeviceFrame, VideoEmbed): Images with required alt text and ratios, ruled figures with captions, device frames around real screenshots, click-to-load video.
+
+### editorial
+- @lsl/editorial (Prose, PullQuote, Kbd, ArticleHeader, TableOfContents): Long-form reading: styled prose for HTML or markdown, pull quotes, keyboard keys, article header, table of contents.
 
 
 ## Item details
@@ -536,6 +565,7 @@ Files: src/components/lsl/brand/glyph.jsx
 - Glyph
     - layer (required): 'loy' | 'studio' | 'lab'. Which layer.
     - size: number = 14
+    - tone: 'brand' | 'mark' = brand. mark draws Loy in ink, to match the Mark in a legend beside it.
     - className: string. Extra classes for spacing or placement only. Never colors, radius or shadows.
 - LayerTag
     - layer (required): 'loy' | 'studio' | 'lab'
@@ -548,7 +578,7 @@ Files: src/components/lsl/brand/glyph.jsx
 - FounderMonogram
     - initials (required): string
     - name: string. Accessible name; omit when the name is printed next to it.
-    - size: number = 56
+    - size: number = 56. Pixel size; or size it with className (size-20 sm:size-24).
     - className: string. Extra classes for spacing or placement only. Never colors, radius or shadows.
 - LAYERS
 Use when: Tagging work as Studio or Lab, people as Loy. Explaining the three marks (footer, menu, about page). Founder avatars.
@@ -565,7 +595,7 @@ Example:
 <FounderMonogram initials="ML" />
 ```
 
-### @lsl/layout · Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider
+### @lsl/layout · Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider, Split
 Page bands with surfaces, base-8 spacing stacks, responsive grids and the exposed ruled grid.
 Layer L2 · stable · install: npx shadcn@latest add @lsl/layout
 Files: src/components/lsl/layout/layout.jsx
@@ -612,6 +642,13 @@ Files: src/components/lsl/layout/layout.jsx
     - className: string. Extra classes for spacing or placement only. Never colors, radius or shadows.
 - Divider
     - tone: 'strong' | 'subtle' = strong
+    - className: string. Extra classes for spacing or placement only. Never colors, radius or shadows.
+- Split
+    - ratio: '4/8' | '5/7' | '6/6' | '7/5' = 5/7. Column split at lg.
+    - gap: 0 | 1 | 2 | 3 | 4 | 6 | 8 = 8
+    - align: 'start' | 'center' | 'end' | 'baseline' | 'stretch' = stretch
+    - start: node. Left column.
+    - end: node. Right column.
     - className: string. Extra classes for spacing or placement only. Never colors, radius or shadows.
 Use when: Every page: Sections stacked, each with a surface. Parallel items that belong together: RuledGrid + RuledCell. Numbered page sections: TitleBlock.
 Do not use when: Arbitrary margins and paddings (use Stack / Cluster gaps on the base-8 scale (G5))
@@ -1064,4 +1101,574 @@ Example:
 ```jsx
 formatNOK(2500) // "2 500 kr"
 formatDate("2026-11-11") // "11 November 2026"
+```
+
+### @lsl/toggle · Toggle
+A button that stays pressed (on/off). Pressed state inverts to the surface's ink.
+Layer L1 · stable · install: npx shadcn@latest add @lsl/toggle
+Files: src/components/ui/toggle.jsx
+- Toggle
+    - variant: 'default' | 'outline' = default
+    - size: 'default' | 'lg' = default. Both at least 44px tall (A7).
+Use when: A single on/off view option (show details, compact view).
+Do not use when: A setting saved immediately (use Switch); One of several options (use ToggleGroup)
+Rules: A3, A7
+Accessibility: Has aria-pressed; give it a visible label.
+
+Example:
+```jsx
+<Toggle aria-label="Show details">Details</Toggle>
+```
+
+### @lsl/toggle-group · ToggleGroup
+A row of toggles where one (or several) can be on: filters, view modes.
+Layer L1 · stable · install: npx shadcn@latest add @lsl/toggle-group
+Files: src/components/ui/toggle-group.jsx
+- ToggleGroup
+    - variant: 'default' | 'outline' = default
+    - size: 'default' | 'lg' = default
+- ToggleGroupItem
+    - variant: 'default' | 'outline'. Overrides the group.
+    - size: 'default' | 'lg'. Overrides the group.
+Use when: Filters like All / Studio / Lab.
+Do not use when: Form choices that are submitted (use RadioTiles)
+Rules: A3, A7
+Accessibility: Label the group with aria-labelledby pointing at a visible label.
+
+Example:
+```jsx
+<ToggleGroup type="single" value={filter} onValueChange={(v) => v && setFilter(v)} aria-labelledby="filter-label" className="gap-0 border-2 border-line">
+  <ToggleGroupItem value="all" className="border-r-2 border-line last:border-r-0">All</ToggleGroupItem>
+</ToggleGroup>
+```
+
+### @lsl/section-head · SectionHead
+Numbered section header: index and label on the left, heading and lead on the right.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/section-head
+Files: src/components/lsl/sections/section-head.jsx
+- SectionHead
+    - index: string. "01", "02" …
+    - label: string. Section name, shown as eyebrow.
+    - title (required): node
+    - lead: node
+    - id: string. Heading id; point the Section's aria-labelledby at it.
+    - level: number = 2. Heading level.
+    - className: string. Spacing or placement only.
+Use when: Top of every numbered section on a marketing page.
+Do not use when: A heading inside a card (use Heading level={3})
+Rules: T2, A6
+Accessibility: The heading has tabIndex -1 and data-section-heading, so in-page links move focus to it.
+
+Example:
+```jsx
+<Section id="what-we-do" aria-labelledby="what-we-do-title" bordered={false}>
+  <SectionHead index="01" label="What we do" id="what-we-do-title" title={services.title} lead={services.lead} />
+</Section>
+```
+
+### @lsl/hero · Hero, HeroLegend
+Opening band with the page's only h1, lead, actions, an optional aside and proof line; HeroLegend explains the name with the assembling mark.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/hero
+Files: src/components/lsl/sections/hero.jsx
+- Hero
+    - id: string = hero. Prefix for the heading id.
+    - eyebrow: node
+    - title (required): node. The h1.
+    - lead: node
+    - actions: node. Buttons. Plain unless the hero holds the page's one accent CTA (C1).
+    - aside: node. Right column, usually HeroLegend.
+    - proof: { label, text, href?, linkLabel? }. A line of real evidence under the hero (W4, W5).
+    - className: string. Spacing or placement only.
+- HeroLegend
+    - caption: string = The name, read as a diagram
+    - items (required): { layer, href, onSelect? }[]. One row per layer, each a link.
+    - layers: object = LAYERS. Copy per layer.
+    - className: string. Spacing or placement only.
+Use when: Top of the studio home page and other landing pages.
+Do not use when: Inner pages (case study, article) (use CaseHeader or ArticleHeader)
+Rules: C1, S1, T2, M1, W4
+Accessibility: Hero renders a section labelled by its h1. Legend rows are links; the mark is decorative.
+
+Example:
+```jsx
+<Hero eyebrow="…" title="…" lead="…" actions={<Button asChild size="lg"><Link to="/#contact">Tell us what you're working on</Link></Button>} aside={<HeroLegend items={[{ layer: "loy", href: "/#about" }, { layer: "studio", href: "/#work" }, { layer: "lab", href: "/#work" }]} />} />
+```
+
+### @lsl/services · ServicesGrid, NoteBand
+Services as a numbered, ruled grid with 'good for' lines and example links; NoteBand for one short statement on ink.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/services
+Files: src/components/lsl/sections/services.jsx
+- ServicesGrid
+    - items (required): { key?, title, tagline?, body, goodFor?, example?: { label, href } }[]
+    - goodForLabel: string = Good for
+    - itemLevel: number = 3. Heading level of each service.
+    - className: string. Spacing or placement only.
+- NoteBand
+    - label (required): string. Left column label.
+    - children: node. The statement.
+    - className: string. Spacing or placement only.
+Use when: 'What we do' sections. One short statement that needs weight (NoteBand), e.g. how we use AI.
+Do not use when: Long lists of features (use RuledList)
+Rules: G2, W3, W4
+Accessibility: Each service is an article with its own heading.
+
+Example:
+```jsx
+<ServicesGrid items={services.items} />
+<NoteBand label="About AI">{note.text}</NoteBand>
+```
+
+### @lsl/process · ProcessSteps, DoubleDiamond, PointsGrid
+How we work: the Double Diamond and four numbered steps; PointsGrid for short named points (values, the parts of a service).
+Layer L3 · beta · install: npx shadcn@latest add @lsl/process
+Files: src/components/lsl/sections/process.jsx
+- ProcessSteps
+    - steps (required): { phase, title, body }[]. Four steps in Double Diamond order.
+    - captions: string[] = ['The problem', 'The solution']
+    - stepLevel: number = 3
+    - className: string. Spacing or placement only.
+- DoubleDiamond
+    - active: 0 | 1 | 2 | 3 | null = null. Fills one half.
+    - labels: string[] | null = null. Phase names inside.
+    - title: string. Accessible name when it stands alone.
+    - className: string. Spacing or placement only.
+- PointsGrid
+    - heading: node
+    - items (required): { name, body }[]
+    - layout: 'stacked' | 'side' = stacked. stacked: eyebrow heading and numbered points; side: heading-2 on the left.
+    - headingLevel: number = 3
+    - cols: 2 | 3 | 4 = auto
+    - className: string. Spacing or placement only.
+Use when: Explaining the method. Values or principles.
+Do not use when: Steps of a form or flow (use Stepper); Circles, squares or triangles as step icons (use Numbers (S1))
+Rules: S1, M1, G2
+Accessibility: The diagram is decorative; the steps carry the content as an ordered list.
+
+Example:
+```jsx
+<ProcessSteps steps={process.steps} />
+<PointsGrid layout="side" heading="Every service has three parts." items={triad} />
+```
+
+### @lsl/work · WorkGrid, CaseCard
+Selected work grouped into Studio and Lab with a Show filter; CaseCard for one case (the whole card is a link).
+Layer L3 · beta · install: npx shadcn@latest add @lsl/work
+Files: src/components/lsl/sections/work.jsx
+- WorkGrid
+    - cases (required): case[]. Each with slug and layer.
+    - filter: 'all' | 'studio' | 'lab' = all. Controlled; keep it in the page.
+    - onFilterChange: (value) => void
+    - renderCard: (case) => node. Usually a CaseCard.
+    - layers: object = LAYERS
+    - showLabel: string = Show
+    - className: string. Spacing or placement only.
+- CaseCard
+    - href (required): string
+    - title (required): node
+    - summary: node
+    - layer (required): 'studio' | 'lab'
+    - kind: string. Shown after the layer name in the tag.
+    - year: string
+    - meta: { term, detail }[] = []. Two facts read best.
+    - cover: node. Diagram or real image.
+    - linkLabel: string = Read the case
+    - headingLevel: 'h2' | 'h3' | 'h4' = h3
+    - className: string. Spacing or placement only.
+Use when: Showing projects on the home page or a work page.
+Do not use when: A single featured case (use CaseCard alone)
+Rules: S1, C1, W5, T2
+Accessibility: The card's title link is stretched over the card; the 'read the case' cue is aria-hidden. The filter announces the number shown.
+
+Example:
+```jsx
+<WorkGrid cases={cases} filter={filter} onFilterChange={setFilter}
+  renderCard={(c) => <CaseCard href={`/work/${c.slug}`} {...c} headingLevel="h4" meta={[{ term: "Status", detail: c.status }]} />} />
+```
+
+### @lsl/founders · FounderGrid, FounderCard
+The founders: Loy monogram, focus, name, bio and personal link.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/founders
+Files: src/components/lsl/sections/founders.jsx
+- FounderGrid
+    - founders (required): FounderCard props[]
+    - className: string. Spacing or placement only.
+- FounderCard
+    - name (required): string
+    - initials: string = from name
+    - focus: string. Shown as 'Loy · focus' in petrol.
+    - bio: node. Real facts only, approved by the founder (W4, W5).
+    - link: { label, href } | null. null shows a dashed placeholder.
+    - pendingLabel: string = Personal link coming soon
+    - headingLevel: number = 3
+    - delay: number = 0. Reveal stagger.
+    - className: string. Spacing or placement only.
+Use when: About sections and about pages.
+Do not use when: Team members who are not founders (use Avatar (square) in a Card)
+Rules: C3, S1, W4, W5
+Accessibility: External links say they open a new tab.
+
+Example:
+```jsx
+<FounderGrid founders={about.founders} />
+```
+
+### @lsl/contact · ContactSection
+Contact band: heading, lead, what happens next and an email fallback beside the form.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/contact
+Files: src/components/lsl/sections/contact.jsx
+- ContactSection
+    - id: string = contact
+    - index: string
+    - label: string = Contact
+    - title (required): node
+    - lead: node
+    - nextTitle: string = What happens next
+    - next: string[] = []. Short steps after someone writes.
+    - email: string. Fallback address.
+    - children: node. The form.
+    - className: string. Spacing or placement only.
+Use when: End of the home page; a contact page.
+Do not use when: A one-line prompt with an email link (use CtaBand)
+Rules: A5, W1, W3
+Accessibility: Section labelled by its heading; heading takes focus after in-page jumps.
+
+Example:
+```jsx
+<ContactSection index="05" title={contact.title} lead={contact.lead} next={contact.next} email={contact.email}>
+  <ContactForm reasons={contact.reasons} email={contact.email} onSubmit={(v) => base44.entities.Inquiry.create({ ...v, status: "new" })} />
+</ContactSection>
+```
+
+### @lsl/contact-form · ContactForm
+Contact form with validation, honeypot, error and success states. Backend-agnostic: pass onSubmit.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/contact-form
+Files: src/components/lsl/sections/contact-form.jsx, ~/base44/entities/Inquiry.jsonc
+- ContactForm
+    - reasons (required): { value, hint? }[]. Two to four options for RadioTiles.
+    - email: string. Fallback address in error and success states.
+    - onSubmit (required): (values) => Promise. Store the inquiry. Throw to show the error state.
+    - maxLength: number = 2000
+    - submitLabel: string = Send message
+    - note: string = Fields marked * are required. …
+Use when: Any 'get in touch' form.
+Do not use when: Sign-up or account forms (use Field + Input (phase 3 auth screens))
+Rules: A5, C1, W1, W3
+Accessibility: Errors are linked to fields; the error alert and the success heading take focus. Keeps the user's text on failure.
+Setup:
+- Base44: create the Inquiry entity from the installed base44/entities/Inquiry.jsonc with create_entity_schema (reads and edits admin-only, create open), and keep the file in the repo (schema-revert trap).
+- Lazy-load the form (React.lazy) to keep zod and react-hook-form off the first paint.
+Example:
+```jsx
+<ContactForm reasons={contact.reasons} email={contact.email}
+  onSubmit={(v) => base44.entities.Inquiry.create({ ...v, status: "new" })} />
+```
+
+### @lsl/case-study · CaseHeader, FactTable, CaseBlock, RuledList, TagList, NextCase
+The parts of a case study page.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/case-study
+Files: src/components/lsl/sections/case-study.jsx
+- CaseHeader
+    - breadcrumbs: { label, href? }[]
+    - tag: node. Usually a LayerTag.
+    - title (required): node. The h1.
+    - summary: node
+    - facts: { term, detail }[] = []
+    - cover: node
+    - caption: node
+    - className: string. Spacing or placement only.
+- FactTable
+    - items (required): { term, detail }[]
+    - className: string. Spacing or placement only.
+- CaseBlock
+    - label (required): node. Left column heading.
+    - children: node
+    - level: number = 2
+    - className: string. Spacing or placement only.
+- RuledList
+    - items (required): node[]
+    - cols: 1 | 2 | 3 = 2
+    - numbered: boolean = true
+    - className: string. Spacing or placement only.
+- TagList
+    - items (required): string[]
+    - className: string. Spacing or placement only.
+- NextCase
+    - layer: 'studio' | 'lab'
+    - allHref: string = /#work
+    - allLabel: string = All work
+    - label: string = Next case
+    - children: node. Usually a CaseCard.
+    - className: string. Spacing or placement only.
+Use when: Case study pages (or use the CaseStudyPage template).
+Do not use when: Loy / Studio / Lab tags (use LayerTag (not TagList))
+Rules: T2, W4, W5, G2
+Accessibility: CaseHeader holds the page's h1; block labels are h2.
+
+Example:
+```jsx
+<CaseHeader breadcrumbs={[{ label: "Home", href: "/" }, { label: c.title }]} tag={<LayerTag layer={c.layer} />} title={c.title} facts={facts} />
+<CaseBlock label="What we did"><RuledList items={c.did} /></CaseBlock>
+```
+
+### @lsl/cta-band · CtaBand
+Closing call to action on an ink band: heading, one line, one action.
+Layer L3 · beta · install: npx shadcn@latest add @lsl/cta-band
+Files: src/components/lsl/sections/cta-band.jsx
+- CtaBand
+    - id: string = cta
+    - title (required): node
+    - children: node. One line.
+    - action: node. A Button; accent when it is the page's main goal (C1).
+    - className: string. Spacing or placement only.
+Use when: End of case studies and inner pages.
+Do not use when: More than one CTA band per page (use One band, one action)
+Rules: C1, W3
+Accessibility: Section labelled by its heading.
+
+Example:
+```jsx
+<CtaBand title="Working on something similar?" action={<Button asChild variant="accent" size="lg"><Link to="/#contact">Start a conversation</Link></Button>}>A short message is enough to start.</CtaBand>
+```
+
+### @lsl/not-found-page · NotFoundPage, MissingMarks
+Full 404 page body: the Loy and Studio marks drawn dashed, a plain explanation and a way home.
+Layer L4 · beta · install: npx shadcn@latest add @lsl/not-found-page
+Files: src/components/lsl/sections/not-found-page.jsx
+- NotFoundPage
+    - title: node = This page does not exist.
+    - children: node = The link may be old, or the address has a typo.
+    - action: node. Usually a Button back home.
+    - className: string. Spacing or placement only.
+- MissingMarks
+    - className: string. Spacing or placement only.
+Use when: The catch-all route of a site.
+Do not use when: Empty lists or panels in an app (use EmptyState)
+Rules: S1, W3
+Accessibility: The page's only h1.
+
+Example:
+```jsx
+<Route path="*" element={<NotFoundPage action={<Button asChild><Link to="/">Go to the home page</Link></Button>} />} />
+```
+
+### @lsl/diagram-kit · DiagramKit
+SVG primitives for explanatory diagrams (case covers, before/after): frame, sheet, phone, arrow, label, check row.
+Layer L2 · beta · install: npx shadcn@latest add @lsl/diagram-kit
+Files: src/components/lsl/brand/diagram-kit.jsx
+- DiagramFrame
+    - label (required): string. What the diagram shows, in words (it is an image).
+    - viewBox: string = 0 0 400 280
+    - children: node
+    - className: string. Spacing or placement only.
+- DiagramSheet
+    - x: number = 0
+    - y: number = 0
+    - w: number = 78
+    - h: number = 100
+    - lines: number = 5
+- DiagramPhone
+    - x: number = 0
+    - y: number = 0
+    - w: number = 122
+    - h: number = 224
+    - title: string. Header text.
+    - open: boolean = false. Outline only: Lab work.
+    - children: node
+- DiagramArrow
+    - x1 (required): number
+    - x2 (required): number
+    - y (required): number
+- DiagramLabel
+    - x (required): number
+    - y (required): number
+    - children: string
+    - anchor: 'start' | 'middle' | 'end' = start
+- DiagramCheckRow
+    - x: number = 0
+    - y: number = 0
+    - checked: boolean = false
+    - open: boolean = false
+    - width: number = 70
+Use when: Covers for cases that have no real images yet. Before/after explanations.
+Do not use when: Fake screenshots (use Real screenshots in DeviceFrame (W5))
+Rules: S1, W5, A8
+Accessibility: DiagramFrame is role=img with the label as its name: describe what it shows.
+
+Example:
+```jsx
+<DiagramFrame label="Paper sheets on the left become one phone app on the right.">
+  <DiagramSheet x={36} y={64} /><DiagramArrow x1={150} x2={186} y={140} /><DiagramPhone x={198} y={28} title="I DAG" />
+</DiagramFrame>
+```
+
+### @lsl/media · Figure, Image, DeviceFrame, VideoEmbed
+Images with required alt text and ratios, ruled figures with captions, device frames around real screenshots, click-to-load video.
+Layer L2 · beta · install: npx shadcn@latest add @lsl/media
+Files: src/components/lsl/media/media.jsx
+- Figure
+    - caption: node
+    - children: node
+    - className: string. Spacing or placement only.
+- Image
+    - src (required): string
+    - alt (required): string. Required; empty only if decorative (A8).
+    - ratio: '16/9' | '4/3' | '3/2' | '1/1' | '9/16'
+    - fit: 'cover' | 'contain' = cover
+    - caption: node. Wraps in a Figure.
+    - priority: boolean = false. Eager load (hero images).
+    - className: string. Spacing or placement only.
+- DeviceFrame
+    - kind: 'browser' | 'phone' = browser
+    - label: string. Accessible name.
+    - children: node. A real screenshot.
+    - className: string. Spacing or placement only.
+- VideoEmbed
+    - youtubeId: string
+    - src: string. Video file, instead of youtubeId.
+    - title (required): string
+    - poster: string
+    - ratio: string = 16/9
+    - className: string. Spacing or placement only.
+Use when: Any image or video on a page.
+Do not use when: Bare <img> (use Image (alt is enforced)); Triangle play icons (use VideoEmbed's text button (S2))
+Rules: A8, W5, S2, G1
+Accessibility: Video loads only after a click; nothing autoplays on page load.
+
+Example:
+```jsx
+<Image src="/osf-hub-shift.png" alt="The shift checklist in OSF HUB on a phone." ratio="9/16" />
+<VideoEmbed youtubeId="…" title="Cocio loop for Coop OBS" />
+```
+
+### @lsl/editorial · Prose, PullQuote, Kbd, ArticleHeader, TableOfContents
+Long-form reading: styled prose for HTML or markdown, pull quotes, keyboard keys, article header, table of contents.
+Layer L2 · beta · install: npx shadcn@latest add @lsl/editorial
+Files: src/components/lsl/editorial/editorial.jsx
+- Prose
+    - as: element type = varies. Rendered element.
+    - className: string. Spacing or placement only.
+- PullQuote
+    - children (required): node. The quote.
+    - cite: string. Who said it.
+    - role: string. Their role.
+    - className: string. Spacing or placement only.
+- Kbd
+    - className: string. Spacing or placement only.
+- ArticleHeader
+    - eyebrow: node
+    - title (required): node. The h1.
+    - standfirst: node
+    - byline: node
+    - className: string. Spacing or placement only.
+- TableOfContents
+    - items (required): { id, label }[]
+    - title: string = On this page
+    - className: string. Spacing or placement only.
+Use when: Articles, long case write-ups, documentation.
+Do not use when: Short marketing copy (use Lead and Text)
+Rules: T1, T2, W5
+Accessibility: TableOfContents is a labelled nav; it marks the section in view with aria-current.
+
+Example:
+```jsx
+<ArticleHeader eyebrow="Notes · 2026" title="…" standfirst="…" />
+<Prose><ReactMarkdown>{markdown}</ReactMarkdown></Prose>
+```
+
+### @lsl/accordion · Accordion
+Ruled questions and details that open in place. A plus turns into a cross: no chevron triangles.
+Layer L2 · beta · install: npx shadcn@latest add @lsl/accordion
+Files: src/components/lsl/data-display/accordion.jsx
+- Accordion
+- AccordionItem
+- AccordionTrigger
+    - level: number = 3. Heading level of the trigger's wrapper.
+- AccordionContent
+Use when: FAQs, optional detail.
+Do not use when: Content most people need (use Show it)
+Rules: S2, A3
+Accessibility: Each trigger sits in a heading of the level you pass.
+
+Example:
+```jsx
+<Accordion type="single" collapsible>
+  <AccordionItem value="price"><AccordionTrigger>What does a project cost?</AccordionTrigger><AccordionContent>…</AccordionContent></AccordionItem>
+</Accordion>
+```
+
+### @lsl/timeline · Timeline
+Dated events on a ruled line with square markers.
+Layer L2 · beta · install: npx shadcn@latest add @lsl/timeline
+Files: src/components/lsl/data-display/timeline.jsx
+- Timeline
+    - items (required): { date, title, body?, current? }[]
+    - headingLevel: number = 3
+    - className: string. Spacing or placement only.
+Use when: Project history, roadmaps, changelogs.
+Do not use when: Steps someone is going through now (use Stepper)
+Rules: S2, T2
+Accessibility: An ordered list; markers are decorative.
+
+Example:
+```jsx
+<Timeline items={[{ date: "Aug 2026", title: "First park live" }, { date: "Nov 2026", title: "Both parks", current: true }]} />
+```
+
+### @lsl/stepper · Stepper
+Where you are in a multi-step flow: done, now, next.
+Layer L2 · beta · install: npx shadcn@latest add @lsl/stepper
+Files: src/components/lsl/navigation/stepper.jsx
+- Stepper
+    - steps (required): string[]
+    - current: number = 0. Index of the current step.
+    - onStepClick: (index) => void. Lets people go back to done steps.
+    - label: string = Progress. Accessible name.
+    - className: string. Spacing or placement only.
+Use when: Onboarding, long forms split into steps.
+Do not use when: Explaining a method (use ProcessSteps)
+Rules: S2, S3, A3
+Accessibility: The current step has aria-current="step".
+
+Example:
+```jsx
+<Stepper steps={["Your details", "Your project", "Review"]} current={1} />
+```
+
+### @lsl/template-marketing-home · MarketingHome (template)
+The studio home page: hero with the name as a diagram, what we do, how we work, work, about, contact. All copy from content.
+Layer L4 · beta · install: npx shadcn@latest add @lsl/template-marketing-home
+Files: src/components/lsl/templates/marketing-home.jsx
+- MarketingHome
+    - content (required): { hero, services, process, work, about, contact }. See the file header for the shape. Keep it in src/data/content.js.
+    - cover: (slug) => node. Cover for each case card.
+    - caseHref: (slug) => string = slug => `/work/${slug}`
+    - form: node. The contact form (usually lazy-loaded ContactForm).
+Use when: A LoyStudioLab home page or a landing page with the same structure.
+Do not use when: A page with a different structure (use Compose the sections directly)
+Rules: C1, T2, A6, W6
+Accessibility: One h1 (hero); sections labelled by their h2; in-page links move focus.
+
+Example:
+```jsx
+<MarketingHome content={home} cover={(slug) => <CaseCover slug={slug} />} form={<Suspense fallback={null}><ContactForm … /></Suspense>} />
+```
+
+### @lsl/template-case-study · CaseStudyPage (template)
+A full case study page from one case object, with Studio and Lab wording.
+Layer L4 · beta · install: npx shadcn@latest add @lsl/template-case-study
+Files: src/components/lsl/templates/case-study-page.jsx
+- CaseStudyPage
+    - item (required): case. See the file header for the shape.
+    - next: case. The next case, shown at the end.
+    - cover: (slug) => node
+    - caseHref: (slug) => string = slug => `/work/${slug}`
+    - contactHref: string = /#contact. Target of the accent CTA.
+Use when: Every case study route.
+Do not use when: Articles (use ArticleHeader + Prose)
+Rules: C1, T2, W4, W5
+Accessibility: One h1 in the header; blocks are h2.
+
+Example:
+```jsx
+<Route path="/work/:slug" element={<CaseStudyPage item={c} next={next} cover={(s) => <CaseCover slug={s} />} />} />
 ```

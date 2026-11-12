@@ -13,7 +13,7 @@ export const SITE = process.env.LSL_SITE ?? "https://loystudiolab.github.io/loys
 export const REGISTRY_URL = `${SITE}/r/{name}.json`
 
 export async function loadItems() {
-  const files = ["foundation.meta.js", "ui.meta.js", "lsl.meta.js"]
+  const files = ["foundation.meta.js", "ui.meta.js", "lsl.meta.js", "phase2.meta.js"]
   const items = []
   for (const f of files) {
     const mod = await import(pathToFileURL(resolve(root, "registry", f)).href)

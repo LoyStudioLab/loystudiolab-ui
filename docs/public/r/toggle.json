@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "A button that stays pressed (on/off). Pressed state inverts to the surface's ink.",
+  "dependencies": [
+    "@radix-ui/react-toggle",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/toggle.jsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/toggle.jsx",
+      "content": "// @lsl/toggle 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport * as React from \"react\"\nimport * as TogglePrimitive from \"@radix-ui/react-toggle\"\nimport { cva } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Pressed state inverts to the surface's fg. Uppercase label, like Button.\nconst toggleVariants = cva(\n  \"inline-flex items-center justify-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.08em] text-fg transition-colors duration-fast hover:bg-tint disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-fg data-[state=on]:text-surface [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-transparent\",\n        outline: \"border-2 border-line bg-transparent\",\n      },\n      size: {\n        default: \"min-h-11 px-4\",\n        lg: \"min-h-12 px-5\",\n      },\n    },\n    defaultVariants: { variant: \"default\", size: \"default\" },\n  }\n)\n\nconst Toggle = React.forwardRef(({ className, variant, size, ...props }, ref) => (\n  <TogglePrimitive.Root ref={ref} className={cn(toggleVariants({ variant, size, className }))} {...props} />\n))\nToggle.displayName = TogglePrimitive.Root.displayName\n\nexport { Toggle, toggleVariants }\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L1",
+    "status": "stable",
+    "category": "actions",
+    "rules": [
+      "A3",
+      "A7"
+    ]
+  }
+}

@@ -39,10 +39,10 @@ export default [
     category: "brand",
     purpose: "The three layer marks (Loy circle, Studio square, Lab hollow triangle) and the tags, legend and founder monogram built from them.",
     exports: [
-      { name: "Glyph", props: [p("layer", "'loy' | 'studio' | 'lab'", "", "Which layer.", true), p("size", "number", "14", ""), CLASS] },
+      { name: "Glyph", props: [p("layer", "'loy' | 'studio' | 'lab'", "", "Which layer.", true), p("size", "number", "14", ""), p("tone", "'brand' | 'mark'", "brand", "mark draws Loy in ink, to match the Mark in a legend beside it."), CLASS] },
       { name: "LayerTag", props: [p("layer", "'loy' | 'studio' | 'lab'", "", "", true), p("children", "node", "layer name", "Label, e.g. \"Studio · Website\"."), CLASS] },
       { name: "LayerLegend", props: [p("layers", "object", "LAYERS", "Override copy per layer. LAYERS is canonical brand copy and the one allowed exception to W6; pass content.js copy here when a page explains the layers in its own words."), p("detail", "'short' | 'line'", "short", "Short label or full sentence. A compact key: for a full section explaining the layers, compose Glyph + Heading in RuledCells instead."), CLASS] },
-      { name: "FounderMonogram", props: [p("initials", "string", "", "", true), p("name", "string", "", "Accessible name; omit when the name is printed next to it."), p("size", "number", "56", ""), CLASS] },
+      { name: "FounderMonogram", props: [p("initials", "string", "", "", true), p("name", "string", "", "Accessible name; omit when the name is printed next to it."), p("size", "number", "56", "Pixel size; or size it with className (size-20 sm:size-24)."), CLASS] },
       { name: "LAYERS", kind: "constant", props: [] },
     ],
     useWhen: ["Tagging work as Studio or Lab, people as Loy.", "Explaining the three marks (footer, menu, about page).", "Founder avatars."],
@@ -62,7 +62,7 @@ export default [
 
   // ── Layout ───────────────────────────────────────────────────────────────
   item("layout", "components/lsl/layout/layout.jsx", {
-    title: "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider",
+    title: "Layout: Container, Section, Stack, Cluster, Grid, RuledGrid, TitleBlock, Divider, Split",
     category: "layout",
     purpose: "Page bands with surfaces, base-8 spacing stacks, responsive grids and the exposed ruled grid.",
     exports: [
@@ -75,6 +75,7 @@ export default [
       { name: "RuledCell", props: [AS, CLASS] },
       { name: "TitleBlock", props: [p("index", "string | number", "", "Section number, e.g. \"01\"."), p("label", "string", "", "Section label (eyebrow)."), p("children", "node", "", "Heading, lead, content."), CLASS] },
       { name: "Divider", props: [p("tone", "'strong' | 'subtle'", "strong", ""), CLASS] },
+      { name: "Split", props: [p("ratio", "'4/8' | '5/7' | '6/6' | '7/5'", "5/7", "Column split at lg."), p("gap", "0 | 1 | 2 | 3 | 4 | 6 | 8", "8", ""), p("align", "'start' | 'center' | 'end' | 'baseline' | 'stretch'", "stretch", ""), p("start", "node", "", "Left column."), p("end", "node", "", "Right column."), CLASS] },
     ],
     useWhen: ["Every page: Sections stacked, each with a surface.", "Parallel items that belong together: RuledGrid + RuledCell.", "Numbered page sections: TitleBlock."],
     dontUseWhen: [{ case: "Arbitrary margins and paddings", use: "Stack / Cluster gaps on the base-8 scale (G5)" }],

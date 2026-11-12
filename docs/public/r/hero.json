@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "type": "registry:component",
+  "title": "Hero, HeroLegend",
+  "description": "Opening band with the page's only h1, lead, actions, an optional aside and proof line; HeroLegend explains the name with the assembling mark.",
+  "dependencies": [
+    "react-router-dom",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/mark",
+    "@lsl/glyph",
+    "@lsl/reveal"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/hero.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/hero.jsx",
+      "content": "// @lsl/hero 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { useState } from \"react\"\nimport { Link } from \"react-router-dom\"\nimport { ArrowRight } from \"lucide-react\"\n\nimport { AssemblingMark } from \"@/components/lsl/brand/mark\"\nimport { Glyph, LAYERS } from \"@/components/lsl/brand/glyph\"\nimport { Rise } from \"@/components/lsl/motion/reveal\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Hero band: eyebrow, the page's only h1, a lead, actions (one may be the page's accent\n  CTA, rule C1), an optional aside (usually HeroLegend) and an optional proof line.\n  proof: { label, text, href, linkLabel }\n*/\nexport function Hero({ id = \"hero\", eyebrow, title, lead, actions, aside, proof, className }) {\n  return (\n    <section aria-labelledby={`${id}-title`} className={cn(\"surface-paper border-b-2 border-ink\", className)}>\n      <div className=\"container-site grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-16\">\n        <div className={cn(\"flex min-w-0 flex-col justify-center\", aside ? \"lg:col-span-7 xl:col-span-8\" : \"lg:col-span-12\")}>\n          {eyebrow && (\n            <Rise as=\"p\">\n              <span className=\"eyebrow\">{eyebrow}</span>\n            </Rise>\n          )}\n          <Rise delay={0.08}>\n            <h1 id={`${id}-title`} className=\"display-1 mt-5 max-w-[18ch]\">\n              {title}\n            </h1>\n          </Rise>\n          {lead && (\n            <Rise delay={0.16}>\n              <p className=\"lead mt-6 max-w-[36rem]\">{lead}</p>\n            </Rise>\n          )}\n          {actions && (\n            <Rise delay={0.24}>\n              <div className=\"mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap\">{actions}</div>\n            </Rise>\n          )}\n        </div>\n        {aside && <div className=\"lg:col-span-5 lg:self-center xl:col-span-4\">{aside}</div>}\n      </div>\n\n      {proof && (\n        <div className=\"border-t-2 border-ink\">\n          <div className=\"container-site flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:gap-6\">\n            <span className=\"label-caps inline-flex items-center gap-2\">\n              <Glyph layer=\"studio\" size={11} />\n              {proof.label}\n            </span>\n            <p className=\"flex-1 text-fg-2\">{proof.text}</p>\n            {proof.href && (\n              <Link to={proof.href} className=\"link-u inline-flex items-center gap-1 text-sm\">\n                {proof.linkLabel ?? \"Read the case\"} <ArrowRight aria-hidden=\"true\" className=\"size-4\" />\n              </Link>\n            )}\n          </div>\n        </div>\n      )}\n    </section>\n  )\n}\n\n/*\n  The name, read as a diagram: the assembling mark above a legend of the three layers.\n  Hovering or focusing a row dims the other two shapes. Each row links somewhere.\n  items: [{ layer: \"loy\" | \"studio\" | \"lab\", href, onSelect?(event) }]\n*/\nexport function HeroLegend({ caption = \"The name, read as a diagram\", items, layers = LAYERS, className }) {\n  const [focus, setFocus] = useState(null)\n  return (\n    <figure className={cn(\"border-2 border-line bg-raised\", className)}>\n      <div className=\"grid place-items-center border-b-2 border-line bg-paper-alt px-8 py-8 sm:py-10\">\n        <AssemblingMark focus={focus} className=\"w-full max-w-[220px] sm:max-w-[260px]\" />\n      </div>\n      <figcaption>\n        <p className=\"label-caps border-b-2 border-line px-5 py-3 text-fg-2\">{caption}</p>\n        <ul onMouseLeave={() => setFocus(null)}>\n          {items.map((it) => {\n            const l = layers[it.layer]\n            return (\n              <li key={it.layer} className=\"border-b-2 border-line last:border-b-0\">\n                <Link\n                  to={it.href}\n                  onClick={(e) => it.onSelect?.(e)}\n                  onMouseEnter={() => setFocus(it.layer)}\n                  onFocus={() => setFocus(it.layer)}\n                  onBlur={() => setFocus(null)}\n                  className=\"group flex items-start gap-4 px-5 py-4 transition-colors hover:bg-paper-alt\"\n                >\n                  <Glyph layer={it.layer} size={18} tone=\"mark\" className=\"mt-1\" />\n                  <span className=\"flex-1\">\n                    <span className=\"block font-display text-lg font-semibold leading-tight\">\n                      {l.name}\n                      <span className=\"font-body text-sm font-normal text-fg-2\">  ·  {l.short}</span>\n                    </span>\n                    <span className=\"mt-1 block text-sm text-fg-2\">{l.line}</span>\n                  </span>\n                  <ArrowRight aria-hidden=\"true\" className=\"mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-1\" />\n                </Link>\n              </li>\n            )\n          })}\n        </ul>\n      </figcaption>\n    </figure>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "C1",
+      "S1",
+      "T2",
+      "M1",
+      "W4"
+    ]
+  }
+}

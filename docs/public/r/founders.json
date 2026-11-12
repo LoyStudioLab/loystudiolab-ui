@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "founders",
+  "type": "registry:component",
+  "title": "FounderGrid, FounderCard",
+  "description": "The founders: Loy monogram, focus, name, bio and personal link.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/glyph",
+    "@lsl/reveal"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/founders.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/founders.jsx",
+      "content": "// @lsl/founders 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { ArrowUpRight } from \"lucide-react\"\n\nimport { FounderMonogram } from \"@/components/lsl/brand/glyph\"\nimport { Reveal } from \"@/components/lsl/motion/reveal\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  A founder: Loy monogram, \"Loy · focus\" label (petrol, rule C3), name, bio and a\n  personal link. When the link does not exist yet, a dashed placeholder says so.\n  link: { label, href } | null\n*/\nexport function FounderCard({ name, initials, focus, bio, link, pendingLabel = \"Personal link coming soon\", headingLevel = 3, delay = 0, className }) {\n  const H = `h${headingLevel}`\n  const letters = initials ?? name.split(\" \").map((p) => p[0]).join(\"\")\n  return (\n    <Reveal as=\"article\" delay={delay} className={cn(\"flex flex-col border-2 border-line bg-raised\", className)}>\n      <div className=\"flex items-center gap-5 border-b-2 border-line p-6 lg:p-8\">\n        <FounderMonogram initials={letters} name={`${name}, monogram`} className=\"size-20 sm:size-24\" />\n        <div>\n          <p className=\"label-caps text-loy\">Loy · {focus}</p>\n          <H className=\"heading-2 mt-1\">{name}</H>\n        </div>\n      </div>\n      <div className=\"flex flex-1 flex-col gap-6 p-6 lg:p-8\">\n        <p className=\"text-fg-2\">{bio}</p>\n        <div className=\"mt-auto\">\n          {link ? (\n            <a href={link.href} target=\"_blank\" rel=\"noopener noreferrer\" className=\"link-u inline-flex items-center gap-1\">\n              {link.label}\n              <ArrowUpRight aria-hidden=\"true\" className=\"size-4\" />\n              <span className=\"sr-only\">(opens in a new tab)</span>\n            </a>\n          ) : (\n            <span className=\"label-caps inline-flex items-center gap-2 border-2 border-dashed border-fg-2 px-3 py-1.5 text-fg-2\">{pendingLabel}</span>\n          )}\n        </div>\n      </div>\n    </Reveal>\n  )\n}\n\n// founders: [FounderCard props]\nexport function FounderGrid({ founders, className }) {\n  return (\n    <div className={cn(\"mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:gap-8\", className)}>\n      {founders.map((f, i) => (\n        <FounderCard key={f.name} delay={i * 0.06} {...f} />\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "C3",
+      "S1",
+      "W4",
+      "W5"
+    ]
+  }
+}

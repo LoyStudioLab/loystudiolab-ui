@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-head",
+  "type": "registry:component",
+  "title": "SectionHead",
+  "description": "Numbered section header: index and label on the left, heading and lead on the right.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/reveal"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/section-head.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/section-head.jsx",
+      "content": "// @lsl/section-head 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { Reveal } from \"@/components/lsl/motion/reveal\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Section header: an index number and label in a left column (like a drawing's title\n  block), the statement and lead on the right. The heading takes focus after an in-page\n  jump (tabIndex -1, data-section-heading), so pass its `id` to the Section's\n  aria-labelledby.\n*/\nexport function SectionHead({ index, label, title, lead, id, level = 2, className }) {\n  const H = `h${level}`\n  return (\n    <div className={cn(\"grid gap-6 lg:grid-cols-12 lg:gap-10\", className)}>\n      <div className=\"lg:col-span-3\">\n        <p className=\"eyebrow flex items-center gap-3\">\n          {index != null && (\n            <span className=\"inline-flex h-8 min-w-8 items-center justify-center border-2 border-line px-1.5 font-body text-xs tracking-normal text-fg\">\n              {index}\n            </span>\n          )}\n          {label}\n        </p>\n      </div>\n      <Reveal className=\"lg:col-span-9\">\n        <H id={id} tabIndex={-1} data-section-heading className=\"heading-1 max-w-[22ch] text-fg focus:outline-none\">\n          {title}\n        </H>\n        {lead && <p className=\"lead mt-5 max-w-prose\">{lead}</p>}\n      </Reveal>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "T2",
+      "A6"
+    ]
+  }
+}

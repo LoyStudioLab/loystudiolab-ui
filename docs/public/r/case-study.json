@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "case-study",
+  "type": "registry:component",
+  "title": "CaseHeader, FactTable, CaseBlock, RuledList, TagList, NextCase",
+  "description": "The parts of a case study page.",
+  "dependencies": [
+    "react-router-dom",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/glyph",
+    "@lsl/breadcrumbs",
+    "@lsl/reveal"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/case-study.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/case-study.jsx",
+      "content": "// @lsl/case-study 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { Link } from \"react-router-dom\"\nimport { ArrowLeft } from \"lucide-react\"\n\nimport { Glyph } from \"@/components/lsl/brand/glyph\"\nimport { Breadcrumbs } from \"@/components/lsl/navigation/breadcrumbs\"\nimport { Reveal } from \"@/components/lsl/motion/reveal\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Case study header: breadcrumbs, layer tag, h1, summary, a facts table and a cover with\n  caption. facts: [{ term, detail }]   tag: usually <LayerTag>\n*/\nexport function CaseHeader({ breadcrumbs, tag, title, summary, facts = [], cover, caption, className }) {\n  return (\n    <header className={cn(\"border-b-2 border-ink\", className)}>\n      <div className=\"container-site pt-8 md:pt-10\">\n        {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}\n        <div className=\"grid gap-10 py-10 md:py-14 lg:grid-cols-12 lg:gap-12\">\n          <div className=\"lg:col-span-7\">\n            {tag}\n            <h1 className=\"display-1 mt-6\">{title}</h1>\n            {summary && <p className=\"lead mt-6 max-w-[38rem]\">{summary}</p>}\n          </div>\n          {facts.length > 0 && <FactTable items={facts} className=\"self-end lg:col-span-5\" />}\n        </div>\n      </div>\n      {cover && (\n        <div className=\"container-site pb-12 md:pb-16\">\n          <div className=\"border-2 border-ink bg-paper-alt\">\n            <div className=\"mx-auto max-w-3xl\">{cover}</div>\n          </div>\n          {caption && <p className=\"mt-3 text-sm text-fg-2\">{caption}</p>}\n        </div>\n      )}\n    </header>\n  )\n}\n\n// Facts as a ruled two-column table: term on paper-alt, value beside it.\nexport function FactTable({ items, className }) {\n  return (\n    <dl className={cn(\"border-2 border-line\", className)}>\n      {items.map((it) => (\n        <div key={it.term} className=\"grid grid-cols-[8.5rem_1fr] border-b-2 border-line last:border-b-0\">\n          <dt className=\"label-caps border-r-2 border-line bg-paper-alt px-4 py-3 text-fg-2\">{it.term}</dt>\n          <dd className=\"px-4 py-3 font-medium [overflow-wrap:anywhere]\">{it.detail}</dd>\n        </div>\n      ))}\n    </dl>\n  )\n}\n\n// One block of a case study: label in the left column, content on the right.\nexport function CaseBlock({ label, children, level = 2, className }) {\n  const H = `h${level}`\n  return (\n    <Reveal className={cn(\"grid gap-4 border-t-2 border-line py-10 lg:grid-cols-12 lg:gap-10 lg:py-14\", className)}>\n      <H className=\"eyebrow lg:col-span-3 lg:pt-1\">{label}</H>\n      <div className=\"lg:col-span-9\">{children}</div>\n    </Reveal>\n  )\n}\n\n// Numbered steps or points in a ruled grid. items: string[] (or nodes)\nexport function RuledList({ items, cols = 2, numbered = true, className }) {\n  const Tag = numbered ? \"ol\" : \"ul\"\n  return (\n    <Tag className={cn(\"grid-ruled grid\", cols === 1 ? \"\" : cols === 3 ? \"sm:grid-cols-2 lg:grid-cols-3\" : \"sm:grid-cols-2\", className)}>\n      {items.map((d, i) => (\n        <li key={typeof d === \"string\" ? d : i} className=\"flex gap-4 bg-raised p-5\">\n          {numbered && <span className=\"label-caps pt-1 text-fg-2\">{String(i + 1).padStart(2, \"0\")}</span>}\n          <p>{d}</p>\n        </li>\n      ))}\n    </Tag>\n  )\n}\n\n// Plain ruled tags for methods, tools, skills. Not Loy/Studio/Lab (use LayerTag).\nexport function TagList({ items, className }) {\n  return (\n    <ul className={cn(\"flex flex-wrap gap-2\", className)}>\n      {items.map((m) => (\n        <li key={m} className=\"border-2 border-line px-3 py-1.5 text-sm font-medium\">\n          {m}\n        </li>\n      ))}\n    </ul>\n  )\n}\n\n/*\n  \"Next case\" footer: label with the next case's layer glyph, a link back to all work, and\n  the next case's card (children, usually a CaseCard).\n*/\nexport function NextCase({ layer, allHref = \"/#work\", allLabel = \"All work\", label = \"Next case\", children, className }) {\n  return (\n    <section aria-labelledby=\"next-case-title\" className={cn(\"py-14 md:py-20\", className)}>\n      <div className=\"container-site\">\n        <div className=\"mb-6 flex items-center justify-between gap-4\">\n          <h2 id=\"next-case-title\" className=\"eyebrow flex items-center gap-3\">\n            {layer && <Glyph layer={layer} size={12} />}\n            {label}\n          </h2>\n          <Link to={allHref} className=\"link-u inline-flex items-center gap-1 text-sm\">\n            <ArrowLeft aria-hidden=\"true\" className=\"size-4\" /> {allLabel}\n          </Link>\n        </div>\n        <div className=\"max-w-2xl\">{children}</div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "T2",
+      "W4",
+      "W5",
+      "G2"
+    ]
+  }
+}

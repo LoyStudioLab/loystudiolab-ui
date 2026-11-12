@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "services",
+  "type": "registry:component",
+  "title": "ServicesGrid, NoteBand",
+  "description": "Services as a numbered, ruled grid with 'good for' lines and example links; NoteBand for one short statement on ink.",
+  "dependencies": [
+    "react-router-dom",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/reveal"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/services.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/services.jsx",
+      "content": "// @lsl/services 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { Link } from \"react-router-dom\"\nimport { ArrowRight } from \"lucide-react\"\n\nimport { Reveal } from \"@/components/lsl/motion/reveal\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  What we do: services as an exposed, ruled grid. Each cell is numbered.\n  items: [{ key, title, tagline?, body, goodFor?, example?: { label, href } }]\n  Place under a SectionHead inside a Section.\n*/\nexport function ServicesGrid({ items, goodForLabel = \"Good for\", itemLevel = 3, className }) {\n  const H = `h${itemLevel}`\n  return (\n    <Reveal className={cn(\"grid-ruled mt-12 grid md:mt-16 md:grid-cols-2\", className)}>\n      {items.map((s, i) => (\n        <article key={s.key ?? s.title} className=\"flex flex-col bg-raised p-6 transition-colors hover:bg-paper-alt md:p-8 lg:p-10\">\n          <span className=\"label-caps text-fg-2\">{String(i + 1).padStart(2, \"0\")}</span>\n          <H className=\"heading-2 mt-4\">{s.title}</H>\n          {s.tagline && <p className=\"mt-2 font-display text-lg font-medium text-fg\">{s.tagline}</p>}\n          <p className=\"mt-4 max-w-prose text-fg-2\">{s.body}</p>\n          <div className=\"mt-auto flex flex-col gap-3 pt-6\">\n            {s.goodFor && (\n              <p className=\"border-t-2 border-divider pt-4 text-sm text-fg-2\">\n                <span className=\"label-caps mr-2 text-fg\">{goodForLabel}</span>\n                {s.goodFor}\n              </p>\n            )}\n            {s.example && (\n              <Link to={s.example.href} className=\"link-u inline-flex w-fit items-center gap-1 text-sm\">\n                Example: {s.example.label}\n                <ArrowRight aria-hidden=\"true\" className=\"size-4\" />\n              </Link>\n            )}\n          </div>\n        </article>\n      ))}\n    </Reveal>\n  )\n}\n\n// A short statement on an ink band, with a label column. E.g. how we use AI.\nexport function NoteBand({ label, children, className }) {\n  return (\n    <Reveal className={cn(\"surface-ink mt-8 flex flex-col gap-3 border-2 border-ink p-6 md:flex-row md:items-start md:gap-10 md:p-8\", className)}>\n      <p className=\"label-caps shrink-0 text-fg md:w-40 md:pt-1\">{label}</p>\n      <p className=\"max-w-[52rem] text-lg leading-relaxed text-fg/90\">{children}</p>\n    </Reveal>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "G2",
+      "W3",
+      "W4"
+    ]
+  }
+}

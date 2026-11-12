@@ -21,7 +21,10 @@ const checks = [];
 for (const [name, s] of Object.entries(T.surface)) {
   if (name.startsWith("$")) continue;
   const bg = C[s.bg];
-  for (const role of ["fg", "fg-2", "danger", "loy", "signal-fg"]) checks.push({ what: `${role} text on ${name}`, fg: C[s[role]], bg, min: 4.5 });
+  for (const role of ["fg", "fg-2", "danger", "loy", "signal-fg"]) {
+    checks.push({ what: `${role} text on ${name}`, fg: C[s[role]], bg, min: 4.5 })
+    if (s.raised !== s.bg) checks.push({ what: `${role} text on ${name} raised`, fg: C[s[role]], bg: C[s.raised], min: 4.5 })
+  };
   checks.push({ what: `border on ${name}`, fg: C[s.border], bg, min: 3 });
   checks.push({ what: `focus outline on ${name}`, fg: C[s["focus-outer"]], bg, min: 3 });
 }

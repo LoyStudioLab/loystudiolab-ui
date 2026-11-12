@@ -29,7 +29,8 @@ export const surfaces = {
     "danger": "brick-deep",
     "loy": "petrol",
     "signal-fg": "signal-ink",
-    "hover": "paper-alt"
+    "hover": "paper-alt",
+    "raised": "paper"
   },
   "alt": {
     "bg": "paper-alt",
@@ -42,7 +43,8 @@ export const surfaces = {
     "danger": "brick-deep",
     "loy": "petrol",
     "signal-fg": "signal-ink",
-    "hover": "paper"
+    "hover": "paper",
+    "raised": "paper"
   },
   "ink": {
     "bg": "ink",
@@ -55,7 +57,8 @@ export const surfaces = {
     "danger": "brick-light",
     "loy": "petrol-light",
     "signal-fg": "signal",
-    "hover": "ink-2"
+    "hover": "ink-2",
+    "raised": "ink"
   }
 };
 export const type = {

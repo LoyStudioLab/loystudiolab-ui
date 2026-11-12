@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-band",
+  "type": "registry:component",
+  "title": "CtaBand",
+  "description": "Closing call to action on an ink band: heading, one line, one action.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@lsl/foundation"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/cta-band.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/cta-band.jsx",
+      "content": "// @lsl/cta-band 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Closing call to action on an ink band: heading, one line, one action. On pages whose\n  main goal is this action, the action is the page's accent button (rule C1).\n*/\nexport function CtaBand({ id = \"cta\", title, children, action, className }) {\n  return (\n    <section aria-labelledby={`${id}-title`} className={cn(\"surface-ink border-y-2 border-ink\", className)}>\n      <div className=\"container-site flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:py-16\">\n        <div>\n          <h2 id={`${id}-title`} className=\"heading-1 max-w-[18ch]\">\n            {title}\n          </h2>\n          {children && <p className=\"mt-3 max-w-prose text-fg/85\">{children}</p>}\n        </div>\n        {action && <div className=\"shrink-0\">{action}</div>}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "C1",
+      "W3"
+    ]
+  }
+}

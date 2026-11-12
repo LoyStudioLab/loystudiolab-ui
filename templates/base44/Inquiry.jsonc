@@ -1,0 +1,25 @@
+// Contact form submissions from the public site.
+// Keep in sync with the live schema (see base44-workflow skill: schema-revert trap).
+{
+  "name": "Inquiry",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "description": "Sender's name" },
+    "email": { "type": "string", "format": "email", "description": "Reply-to email" },
+    "organization": { "type": "string", "description": "Organization or business (optional)" },
+    "reason": {
+      "type": "string",
+      "enum": ["New project", "Collaboration", "General question"],
+      "description": "What the message is about"
+    },
+    "message": { "type": "string", "description": "Message body" },
+    "source_page": { "type": "string", "description": "Path the form was sent from" },
+    "status": { "type": "string", "enum": ["new", "replied", "archived"], "default": "new" }
+  },
+  "required": ["name", "email", "reason", "message"],
+  "rls": {
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

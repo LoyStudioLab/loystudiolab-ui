@@ -12,7 +12,9 @@ export const LAYERS = {
   lab: { name: "Lab", short: "Our own experiments", line: "Tools we build for problems we hit ourselves. Still open, still changing." },
 }
 
-export function Glyph({ layer, size = 14, className }) {
+// tone: "brand" (default: Loy in petrol, rule C3) or "mark" (Loy in the mark's ink,
+// for a legend that sits next to the Mark or AssemblingMark).
+export function Glyph({ layer, size = 14, tone = "brand", className }) {
   const common = {
     width: size,
     height: size,
@@ -24,7 +26,7 @@ export function Glyph({ layer, size = 14, className }) {
   if (layer === "loy") {
     return (
       <svg {...common}>
-        <circle cx="8" cy="8" r="7" fill="rgb(var(--lsl-loy))" />
+        <circle cx="8" cy="8" r="7" fill={tone === "mark" ? "rgb(var(--lsl-fg))" : "rgb(var(--lsl-loy))"} />
       </svg>
     )
   }
@@ -82,7 +84,7 @@ export function LayerLegend({ layers = LAYERS, detail = "short", className }) {
 export function FounderMonogram({ initials, name, size = 56, className }) {
   return (
     <svg
-      viewBox="0 0 56 56"
+      viewBox="0 0 96 96"
       width={size}
       height={size}
       className={cn("shrink-0", className)}
@@ -91,18 +93,8 @@ export function FounderMonogram({ initials, name, size = 56, className }) {
       aria-hidden={name ? undefined : true}
       focusable="false"
     >
-      <circle cx="28" cy="28" r="28" fill="rgb(var(--lsl-loy))" />
-      <text
-        x="28"
-        y="29"
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontFamily="var(--lsl-font-display)"
-        fontWeight="600"
-        fontSize="20"
-        letterSpacing="1"
-        fill="rgb(var(--lsl-surface))"
-      >
+      <circle cx="48" cy="48" r="46" fill="rgb(var(--lsl-loy))" />
+      <text x="48" y="58" textAnchor="middle" fontFamily="var(--lsl-font-display)" fontWeight="600" fontSize="30" letterSpacing="1" fill="rgb(var(--lsl-surface))">
         {initials}
       </text>
     </svg>

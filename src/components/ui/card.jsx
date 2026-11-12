@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 // A flat, 2px-ruled box. No radius, no shadow: one visual question per edge.
 const Card = React.forwardRef(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("flex flex-col border-2 border-line bg-surface text-fg", className)} {...props} />
+  <div ref={ref} className={cn("flex flex-col border-2 border-line bg-raised text-fg", className)} {...props} />
 ))
 Card.displayName = "Card"
 

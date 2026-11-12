@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:component",
+  "title": "Timeline",
+  "description": "Dated events on a ruled line with square markers.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@lsl/foundation"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/data-display/timeline.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/data-display/timeline.jsx",
+      "content": "// @lsl/timeline 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { cn } from \"@/lib/utils\"\n\n/*\n  Vertical timeline: a ruled line with square markers (circles mean Loy, S2).\n  items: [{ date, title, body?, current? }]  The current item gets a solid marker.\n*/\nexport function Timeline({ items, headingLevel = 3, className }) {\n  const H = `h${headingLevel}`\n  return (\n    <ol className={cn(\"relative border-l-2 border-line pl-8\", className)}>\n      {items.map((it) => (\n        <li key={`${it.date}-${it.title}`} className=\"relative pb-10 last:pb-0\">\n          <span\n            aria-hidden=\"true\"\n            className={cn(\"absolute -left-[calc(2rem+7px)] top-1.5 size-3 border-2 border-line\", it.current ? \"bg-fg\" : \"bg-surface\")}\n          />\n          <p className=\"label-caps text-fg-2\">\n            {it.date}\n            {it.current && <span className=\"ml-2 text-fg\">Now</span>}\n          </p>\n          <H className=\"heading-3 mt-1\">{it.title}</H>\n          {it.body && <p className=\"mt-2 max-w-prose text-fg-2\">{it.body}</p>}\n        </li>\n      ))}\n    </ol>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L2",
+    "status": "beta",
+    "category": "data-display",
+    "rules": [
+      "S2",
+      "T2"
+    ]
+  }
+}

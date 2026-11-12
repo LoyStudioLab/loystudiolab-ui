@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "template-case-study",
+  "type": "registry:component",
+  "title": "CaseStudyPage (template)",
+  "description": "A full case study page from one case object, with Studio and Lab wording.",
+  "dependencies": [
+    "react-router-dom",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/button",
+    "@lsl/glyph",
+    "@lsl/case-study",
+    "@lsl/cta-band",
+    "@lsl/work"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/templates/case-study-page.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/templates/case-study-page.jsx",
+      "content": "// @lsl/template-case-study 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { Link } from \"react-router-dom\"\nimport { ArrowRight, ArrowUpRight } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { LayerTag, LAYERS } from \"@/components/lsl/brand/glyph\"\nimport { CaseHeader, CaseBlock, RuledList, TagList, NextCase } from \"@/components/lsl/sections/case-study\"\nimport { CtaBand } from \"@/components/lsl/sections/cta-band\"\nimport { CaseCard } from \"@/components/lsl/sections/work\"\n\n/*\n  One case study: header (breadcrumbs, tag, title, summary, facts, cover), four blocks\n  (situation, what we did, how it works now, methods), a closing CTA band with the page's\n  one accent button, and the next case. Studio and Lab cases get different block labels.\n\n  item = { slug, layer, title, summary, kind, year, client, role, status,\n           context, did: string[], now, methods: string[], external?: { label, href } }\n  next = the next case (same shape).  cover(slug) returns its diagram or image.\n*/\nexport function CaseStudyPage({ item, next, cover, caseHref = (slug) => `/work/${slug}`, contactHref = \"/#contact\" }) {\n  const c = item\n  const isLab = c.layer === \"lab\"\n  const facts = [\n    { term: isLab ? \"Origin\" : \"Client\", detail: c.client },\n    { term: \"Type\", detail: c.kind },\n    { term: \"Year\", detail: c.year },\n    { term: isLab ? \"Who\" : \"Our role\", detail: c.role },\n    { term: \"Status\", detail: c.status },\n  ]\n\n  return (\n    <article>\n      <CaseHeader\n        breadcrumbs={[{ label: \"Home\", href: \"/\" }, { label: \"Work\", href: \"/#work\" }, { label: c.title }]}\n        tag={<LayerTag layer={c.layer}>{LAYERS[c.layer].name} · {c.kind}</LayerTag>}\n        title={c.title}\n        summary={c.summary}\n        facts={facts}\n        cover={cover?.(c.slug)}\n        caption={isLab ? \"Outline diagram: Lab work is drawn open, like the Lab triangle.\" : \"Diagram of the project, drawn in our own geometry.\"}\n      />\n\n      <div className=\"container-site py-6 md:py-10\">\n        <CaseBlock label={isLab ? \"Where it started\" : \"The situation\"}>\n          <p className=\"max-w-prose text-lg leading-relaxed\">{c.context}</p>\n        </CaseBlock>\n        <CaseBlock label={isLab ? \"What we are building\" : \"What we did\"}>\n          <RuledList items={c.did} />\n        </CaseBlock>\n        <CaseBlock label={isLab ? \"Where it stands\" : \"How it works now\"}>\n          <p className=\"max-w-prose text-lg leading-relaxed\">{c.now}</p>\n          {c.external && (\n            <a href={c.external.href} target=\"_blank\" rel=\"noopener noreferrer\" className=\"link-u mt-6 inline-flex items-center gap-1\">\n              {c.external.label}\n              <ArrowUpRight aria-hidden=\"true\" className=\"size-4\" />\n              <span className=\"sr-only\">(opens in a new tab)</span>\n            </a>\n          )}\n        </CaseBlock>\n        <CaseBlock label=\"Methods and tools\">\n          <TagList items={c.methods} />\n        </CaseBlock>\n      </div>\n\n      <CtaBand\n        title={isLab ? \"Have a problem you live with every day?\" : \"Working on something similar?\"}\n        action={\n          <Button asChild variant=\"accent\" size=\"lg\">\n            <Link to={contactHref}>\n              Start a conversation\n              <ArrowRight aria-hidden=\"true\" />\n            </Link>\n          </Button>\n        }\n      >\n        Tell us where things stand today. A short message is enough to start.\n      </CtaBand>\n\n      {next && (\n        <NextCase layer={next.layer}>\n          <CaseCard\n            href={caseHref(next.slug)}\n            title={next.title}\n            summary={next.summary}\n            layer={next.layer}\n            kind={next.kind}\n            year={next.year}\n            cover={cover?.(next.slug)}\n            meta={[\n              { term: next.layer === \"studio\" ? \"Client\" : \"Who\", detail: next.layer === \"studio\" ? next.client : next.role },\n              { term: \"Status\", detail: next.status },\n            ]}\n          />\n        </NextCase>\n      )}\n    </article>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L4",
+    "status": "beta",
+    "category": "templates",
+    "rules": [
+      "C1",
+      "T2",
+      "W4",
+      "W5"
+    ]
+  }
+}

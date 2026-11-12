@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "work",
+  "type": "registry:component",
+  "title": "WorkGrid, CaseCard",
+  "description": "Selected work grouped into Studio and Lab with a Show filter; CaseCard for one case (the whole card is a link).",
+  "dependencies": [
+    "react-router-dom",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@lsl/foundation",
+    "@lsl/glyph",
+    "@lsl/data-display",
+    "@lsl/reveal",
+    "@lsl/toggle-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/lsl/sections/work.jsx",
+      "type": "registry:component",
+      "target": "src/components/lsl/sections/work.jsx",
+      "content": "// @lsl/work 0.1.2 · managed by loystudiolab-ui · change upstream, not here.\nimport { Link } from \"react-router-dom\"\nimport { ArrowRight } from \"lucide-react\"\n\nimport { Glyph, LayerTag, LAYERS } from \"@/components/lsl/brand/glyph\"\nimport { MetaList } from \"@/components/lsl/data-display/data-display\"\nimport { Reveal } from \"@/components/lsl/motion/reveal\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n  One case as a card: cover, layer tag, title (the whole card is the link), summary,\n  two facts and a \"read the case\" cue. Studio work is solid, Lab work is drawn open:\n  pass a cover that follows that rule (see DiagramKit).\n  meta: [{ term, detail }] (two items read best)\n*/\nexport function CaseCard({ href, title, summary, layer, kind, year, meta = [], cover, linkLabel = \"Read the case\", headingLevel = \"h3\", className }) {\n  const H = headingLevel\n  return (\n    <article className={cn(\"group relative flex h-full flex-col border-2 border-line bg-raised\", className)}>\n      {cover && (\n        <div className=\"overflow-hidden border-b-2 border-line\">\n          <div className=\"transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100\">{cover}</div>\n        </div>\n      )}\n      <div className=\"flex flex-1 flex-col gap-3 p-6 lg:p-8\">\n        <div className=\"flex flex-wrap items-center justify-between gap-2\">\n          <LayerTag layer={layer}>\n            {LAYERS[layer]?.name ?? layer}\n            {kind ? ` · ${kind}` : \"\"}\n          </LayerTag>\n          {year && <span className=\"label-caps text-fg-2\">{year}</span>}\n        </div>\n        <H className=\"heading-2 mt-2\">\n          <Link\n            to={href}\n            className=\"underline decoration-transparent decoration-[3px] underline-offset-[6px] transition-colors after:absolute after:inset-0 after:content-[''] group-hover:decoration-butter\"\n          >\n            {title}\n          </Link>\n        </H>\n        {summary && <p className=\"text-fg-2\">{summary}</p>}\n        {meta.length > 0 && <MetaList items={meta} className=\"mt-auto border-t-2 border-divider pt-4\" />}\n        <span aria-hidden=\"true\" className=\"label-caps inline-flex items-center gap-2 pt-2\">\n          {linkLabel}\n          <ArrowRight className=\"size-4 transition-transform duration-200 group-hover:translate-x-1\" />\n        </span>\n      </div>\n    </article>\n  )\n}\n\n/*\n  Work, grouped by layer (Studio, then Lab) with a Show filter. Controlled: keep `filter`\n  in the page so other parts (e.g. HeroLegend) can set it.\n  cases: [{ slug, layer, ...CaseCard props }]   renderCard(case) returns a CaseCard\n*/\nexport function WorkGrid({ cases, filter = \"all\", onFilterChange, renderCard, layers = LAYERS, showLabel = \"Show\", className }) {\n  const groups = [\"studio\", \"lab\"]\n    .filter((l) => filter === \"all\" || filter === l)\n    .map((l) => ({ layer: l, items: cases.filter((c) => c.layer === l) }))\n    .filter((g) => g.items.length)\n  const count = groups.reduce((n, g) => n + g.items.length, 0)\n  const filters = [\n    { value: \"all\", label: \"All\", n: cases.length },\n    { value: \"studio\", label: layers.studio.name, n: cases.filter((c) => c.layer === \"studio\").length },\n    { value: \"lab\", label: layers.lab.name, n: cases.filter((c) => c.layer === \"lab\").length },\n  ]\n  return (\n    <div className={className}>\n      <div className=\"mt-12 flex flex-col gap-3 border-y-2 border-line py-4 sm:flex-row sm:items-center sm:justify-between md:mt-16\">\n        <p id=\"work-filter-label\" className=\"label-caps text-fg-2\">\n          {showLabel}\n        </p>\n        <ToggleGroup\n          type=\"single\"\n          value={filter}\n          onValueChange={(v) => v && onFilterChange?.(v)}\n          aria-labelledby=\"work-filter-label\"\n          className=\"justify-start gap-0 border-2 border-line\"\n        >\n          {filters.map((f) => (\n            <ToggleGroupItem key={f.value} value={f.value} className=\"gap-2 border-r-2 border-line last:border-r-0\">\n              {f.value !== \"all\" && <Glyph layer={f.value} size={11} />}\n              {f.label}\n              <span className=\"font-normal opacity-70\">{f.n}</span>\n            </ToggleGroupItem>\n          ))}\n        </ToggleGroup>\n        <p className=\"sr-only\" aria-live=\"polite\">\n          Showing {count} projects\n        </p>\n      </div>\n\n      <div className=\"mt-10 space-y-14\">\n        {groups.map((g) => (\n          <div key={g.layer}>\n            <div className=\"mb-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4\">\n              <h3 className=\"flex items-center gap-3 font-display text-2xl font-semibold\">\n                <Glyph layer={g.layer} size={18} />\n                {layers[g.layer].name}\n              </h3>\n              <p className=\"text-fg-2\">{layers[g.layer].line}</p>\n            </div>\n            <div className=\"grid gap-6 md:grid-cols-2 lg:gap-8\">\n              {g.items.map((c, i) => (\n                <Reveal key={c.slug ?? c.href} delay={i * 0.06} className=\"h-full\">\n                  {renderCard ? renderCard(c) : <CaseCard headingLevel=\"h4\" {...c} />}\n                </Reveal>\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.2",
+    "layer": "L3",
+    "status": "beta",
+    "category": "sections",
+    "rules": [
+      "S1",
+      "C1",
+      "W5",
+      "T2"
+    ]
+  }
+}

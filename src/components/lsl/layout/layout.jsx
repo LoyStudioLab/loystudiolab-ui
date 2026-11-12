@@ -64,7 +64,7 @@ export function RuledGrid({ as: Tag = "div", cols = 3, className, ...props }) {
 }
 
 export function RuledCell({ as: Tag = "div", className, ...props }) {
-  return <Tag className={cn("flex flex-col gap-3 p-6 lg:p-8", className)} {...props} />
+  return <Tag className={cn("flex flex-col gap-3 bg-raised p-6 lg:p-8", className)} {...props} />
 }
 
 /*
@@ -93,4 +93,24 @@ export function TitleBlock({ index, label, children, className }) {
 
 export function Divider({ tone = "strong", className, ...props }) {
   return <hr className={cn("h-[2px] w-full border-0", tone === "subtle" ? "bg-divider" : "bg-line", className)} {...props} />
+}
+
+/*
+  Two columns that stack on small screens. ratio: "5/7" (default), "4/8", "6/6", "7/5".
+  Use for text beside a form, a figure beside an explanation.
+*/
+const SPLIT = {
+  "4/8": ["lg:col-span-4", "lg:col-span-8"],
+  "5/7": ["lg:col-span-5", "lg:col-span-7"],
+  "6/6": ["lg:col-span-6", "lg:col-span-6"],
+  "7/5": ["lg:col-span-7", "lg:col-span-5"],
+}
+export function Split({ ratio = "5/7", gap = 8, align = "stretch", start, end, className }) {
+  const [a, b] = SPLIT[ratio] ?? SPLIT["5/7"]
+  return (
+    <div className={cn("grid lg:grid-cols-12", GAP[gap], ALIGN[align], className)}>
+      <div className={a}>{start}</div>
+      <div className={b}>{end}</div>
+    </div>
+  )
 }
