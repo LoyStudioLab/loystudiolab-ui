@@ -8,6 +8,7 @@ import axe from "axe-core"
 import { EXAMPLES } from "@docs/examples"
 import { Example } from "@docs/components/Docs"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { MemoryRouter } from "react-router-dom"
 
 const run = async (container) => {
   const res = await axe.run(container, {
@@ -21,6 +22,7 @@ describe("examples pass axe", () => {
     for (const ex of list) {
       it(`${name} · ${ex.title}`, async () => {
         const { container } = render(
+          <MemoryRouter>
           <TooltipProvider>
             <main>
               <h1>{name}</h1>
@@ -28,6 +30,7 @@ describe("examples pass axe", () => {
               <Example title={ex.title} surface={ex.surface}>{ex.render()}</Example>
             </main>
           </TooltipProvider>
+          </MemoryRouter>
         )
         expect(await run(container)).toEqual([])
       })
