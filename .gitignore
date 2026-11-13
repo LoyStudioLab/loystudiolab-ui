@@ -9,3 +9,4 @@ fixtures/.work
 fixtures/.cache
 fixtures/.agent-test
 tests/migration/__alt__
+previews/

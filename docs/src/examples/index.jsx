@@ -36,6 +36,7 @@ import { Callout, LinearLoader, EmptyState, ErrorState, NotFound } from "@/compo
 import { Reveal, Rise } from "@/components/lsl/motion/reveal"
 import { formatNOK, formatDate, formatNumber } from "@/lib/format"
 import { colors } from "@/lib/lsl-tokens"
+import { EXAMPLES2 } from "./phase2"
 
 // Docs pages already run inside a router; tests do not. Only wrap when needed.
 function Router({ children }) {
@@ -135,6 +136,7 @@ function SheetDemo() {
 }
 
 export const EXAMPLES = {
+  ...EXAMPLES2,
   foundation: [
     {
       title: "Surfaces",

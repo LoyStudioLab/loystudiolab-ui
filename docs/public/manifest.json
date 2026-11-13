@@ -3,7 +3,7 @@
   "name": "loystudiolab-ui",
   "version": "0.1.2",
   "registry": "https://loystudiolab.github.io/loystudiolab-ui/r/{name}.json",
-  "generated": "2026-11-12",
+  "generated": "2026-11-13",
   "layers": {
     "L0": "Foundation: tokens, preset, hooks, lib",
     "L1": "Primitives: shadcn/ui restyled, src/components/ui",
