@@ -1,4 +1,5 @@
 # Log
+2026-11-13 · Studio operations app (Base44 6af7372e6977f501c5288691) restyled with @lsl 0.1.2 · first real app on the library; checkpoints in its Base44 history; stock tabs/progress restyled app-locally until the library has them (phase 3)
 
 2026-11-11 · Phase 1 built (v0.1.0): tokens, preset, 38 registry items, manifest, lsl-doctor, skill, docs, tests · plan approved by Mariana in the Branding Manager_LSL session
 2026-11-11 · Distribution is a shadcn registry with the @lsl namespace, not an npm package · source must stay readable and editable inside Base44 apps
